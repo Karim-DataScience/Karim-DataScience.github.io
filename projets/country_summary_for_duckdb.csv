@@ -1,0 +1,538 @@
+country,edition,n_players,n_binational,n_local,binational_rate_pct
+Algeria,1982,22,2,18,10.0
+Algeria,1986,22,3,16,15.8
+Algeria,2010,23,2,20,9.1
+Algeria,2014,23,0,20,0.0
+Algeria,2026,26,4,19,17.4
+Angola,2006,23,0,21,0.0
+Argentina,1930,22,1,21,4.5
+Argentina,1934,18,1,16,5.9
+Argentina,1958,22,0,20,0.0
+Argentina,1962,22,0,20,0.0
+Argentina,1966,22,0,21,0.0
+Argentina,1974,22,0,22,0.0
+Argentina,1978,22,0,22,0.0
+Argentina,1982,22,0,22,0.0
+Argentina,1986,22,1,20,4.8
+Argentina,1990,22,0,21,0.0
+Argentina,1994,22,1,19,5.0
+Argentina,1998,22,0,21,0.0
+Argentina,2002,23,0,22,0.0
+Argentina,2006,23,0,22,0.0
+Argentina,2010,23,0,23,0.0
+Argentina,2014,23,0,22,0.0
+Argentina,2018,23,0,22,0.0
+Argentina,2022,26,0,26,0.0
+Argentina,2026,26,1,24,4.0
+Australia,1974,22,13,9,59.1
+Australia,2006,23,1,22,4.3
+Australia,2010,23,2,21,8.7
+Australia,2014,23,1,22,4.3
+Australia,2018,23,2,20,9.1
+Australia,2022,26,3,22,12.0
+Australia,2026,26,5,18,21.7
+Austria,1934,22,10,12,45.5
+Austria,1954,22,1,21,4.5
+Austria,1958,22,1,21,4.5
+Austria,1978,22,0,22,0.0
+Austria,1982,22,1,21,4.5
+Austria,1990,22,0,22,0.0
+Austria,1998,22,1,21,4.5
+Austria,2026,26,1,21,4.5
+Belgium,1930,16,0,15,0.0
+Belgium,1934,22,0,21,0.0
+Belgium,1938,22,2,20,9.1
+Belgium,1954,22,0,20,0.0
+Belgium,1970,22,0,22,0.0
+Belgium,1982,22,0,22,0.0
+Belgium,1986,22,0,21,0.0
+Belgium,1990,22,0,21,0.0
+Belgium,1994,22,1,21,4.5
+Belgium,1998,22,3,19,13.6
+Belgium,2002,23,2,21,8.7
+Belgium,2014,23,1,22,4.3
+Belgium,2018,23,1,22,4.3
+Belgium,2022,26,0,26,0.0
+Belgium,2026,26,2,24,7.7
+Bolivia,1930,17,0,17,0.0
+Bolivia,1950,22,0,21,0.0
+Bolivia,1994,22,4,17,19.0
+Bosnia and Herzegovina,2014,23,3,19,13.6
+Bosnia and Herzegovina,2026,26,0,2,0.0
+Brazil,1930,24,0,7,0.0
+Brazil,1934,19,0,8,0.0
+Brazil,1938,22,0,12,0.0
+Brazil,1950,22,0,9,0.0
+Brazil,1954,22,0,7,0.0
+Brazil,1958,22,0,13,0.0
+Brazil,1962,22,0,11,0.0
+Brazil,1966,22,0,7,0.0
+Brazil,1970,22,0,13,0.0
+Brazil,1974,22,0,14,0.0
+Brazil,1978,22,0,13,0.0
+Brazil,1982,22,0,12,0.0
+Brazil,1986,22,0,17,0.0
+Brazil,1990,22,0,19,0.0
+Brazil,1994,22,0,19,0.0
+Brazil,1998,22,0,18,0.0
+Brazil,2002,23,0,19,0.0
+Brazil,2006,23,0,20,0.0
+Brazil,2010,23,0,8,0.0
+Brazil,2014,23,0,4,0.0
+Brazil,2018,23,0,8,0.0
+Brazil,2022,26,0,10,0.0
+Brazil,2026,26,1,18,5.3
+Bulgaria,1962,22,1,19,5.0
+Bulgaria,1966,22,1,21,4.5
+Bulgaria,1970,22,1,21,4.5
+Bulgaria,1974,22,0,21,0.0
+Bulgaria,1986,22,0,21,0.0
+Bulgaria,1994,22,0,21,0.0
+Bulgaria,1998,22,0,21,0.0
+Cabo Verde,2026,26,16,0,100.0
+Cameroon,1982,22,0,21,0.0
+Cameroon,1990,22,0,22,0.0
+Cameroon,1994,22,0,22,0.0
+Cameroon,1998,22,1,20,4.8
+Cameroon,2002,23,1,21,4.5
+Cameroon,2010,23,2,17,10.5
+Cameroon,2014,23,2,19,9.5
+Cameroon,2022,26,0,25,0.0
+Canada,1986,22,10,12,45.5
+Canada,2022,26,10,16,38.5
+Canada,2026,26,8,16,33.3
+Chile,1930,19,0,17,0.0
+Chile,1950,22,0,22,0.0
+Chile,1962,22,0,22,0.0
+Chile,1966,22,0,20,0.0
+Chile,1974,22,0,22,0.0
+Chile,1982,22,0,22,0.0
+Chile,1998,22,0,22,0.0
+Chile,2010,23,0,23,0.0
+Chile,2014,23,0,21,0.0
+China,2002,23,23,0,100.0
+Colombia,1962,22,1,19,5.0
+Colombia,1990,22,1,20,4.8
+Colombia,1994,22,1,19,5.0
+Colombia,1998,22,0,21,0.0
+Colombia,2014,23,0,23,0.0
+Colombia,2018,23,0,23,0.0
+Colombia,2026,26,1,21,4.5
+Congo DR,2026,26,6,0,100.0
+Costa Rica,1990,22,1,20,4.8
+Costa Rica,2002,23,0,23,0.0
+Costa Rica,2006,23,1,22,4.3
+Costa Rica,2014,23,1,20,4.8
+Costa Rica,2018,23,1,21,4.5
+Costa Rica,2022,26,0,26,0.0
+Croatia,1998,22,4,15,21.1
+Croatia,2002,23,6,14,30.0
+Croatia,2006,23,6,15,28.6
+Croatia,2014,23,0,20,0.0
+Croatia,2018,23,0,23,0.0
+Croatia,2022,26,0,26,0.0
+Croatia,2026,26,0,7,0.0
+Cuba,1938,15,3,11,21.4
+Curaçao,2026,26,22,0,100.0
+Czech Republic,2006,23,0,23,0.0
+Czechia,2026,26,11,0,100.0
+Czechoslovakia,1934,22,2,0,100.0
+Czechoslovakia,1938,22,2,1,66.7
+Czechoslovakia,1954,22,0,5,0.0
+Czechoslovakia,1958,22,0,4,0.0
+Czechoslovakia,1962,22,0,1,0.0
+Czechoslovakia,1970,22,0,3,0.0
+Czechoslovakia,1982,22,0,2,0.0
+Czechoslovakia,1990,22,0,0,
+Côte d'Ivoire,2026,26,25,0,100.0
+Denmark,1986,22,0,22,0.0
+Denmark,1998,22,1,21,4.5
+Denmark,2002,23,2,21,8.7
+Denmark,2010,23,0,23,0.0
+Denmark,2018,23,0,23,0.0
+Denmark,2022,26,0,26,0.0
+Dutch East Indies,1938,19,12,0,100.0
+East Germany,1974,22,1,0,100.0
+Ecuador,2002,23,1,20,4.8
+Ecuador,2006,23,1,22,4.3
+Ecuador,2014,23,0,22,0.0
+Ecuador,2022,26,0,22,0.0
+Ecuador,2026,26,0,26,0.0
+Egypt,1934,20,0,15,0.0
+Egypt,1990,22,0,21,0.0
+Egypt,2018,23,1,19,5.0
+Egypt,2026,26,1,12,7.7
+El Salvador,1970,22,0,19,0.0
+El Salvador,1982,20,0,18,0.0
+England,1950,21,0,0,
+England,1954,22,0,0,
+England,1958,22,0,0,
+England,1962,22,0,0,
+England,1966,22,0,0,
+England,1970,22,0,0,
+England,1982,22,1,0,100.0
+England,1986,22,2,0,100.0
+England,1990,22,3,0,100.0
+England,1998,22,1,0,100.0
+England,2002,23,1,0,100.0
+England,2006,23,1,0,100.0
+England,2010,23,0,0,
+England,2014,23,0,0,
+England,2018,23,0,0,
+England,2022,26,0,0,
+England,2026,26,0,0,
+France,1930,16,2,14,12.5
+France,1934,22,3,19,13.6
+France,1938,22,10,11,47.6
+France,1954,22,2,20,9.1
+France,1958,22,2,19,9.5
+France,1966,22,2,20,9.1
+France,1978,22,2,20,9.1
+France,1982,22,4,18,18.2
+France,1986,22,2,20,9.1
+France,1998,22,2,20,9.1
+France,2002,23,3,20,13.0
+France,2006,23,3,20,13.0
+France,2010,23,4,19,17.4
+France,2014,23,3,20,13.0
+France,2018,23,6,17,26.1
+France,2022,26,4,22,15.4
+France,2026,26,6,19,24.0
+Germany,1934,22,0,22,0.0
+Germany,1938,22,9,13,40.9
+Germany,1994,22,0,20,0.0
+Germany,1998,22,0,20,0.0
+Germany,2002,23,3,18,14.3
+Germany,2006,23,4,18,18.2
+Germany,2010,23,1,20,4.8
+Germany,2014,23,1,22,4.3
+Germany,2018,23,1,22,4.3
+Germany,2022,26,3,21,12.5
+Germany,2026,26,1,20,4.8
+Ghana,2006,23,1,22,4.3
+Ghana,2010,23,4,16,20.0
+Ghana,2014,23,4,19,17.4
+Ghana,2022,26,6,19,24.0
+Ghana,2026,26,7,14,33.3
+Greece,1994,22,2,18,10.0
+Greece,2010,23,2,16,11.1
+Greece,2014,23,3,15,16.7
+Haiti,1974,22,0,22,0.0
+Haiti,2026,26,8,9,47.1
+Honduras,1982,22,0,16,0.0
+Honduras,2010,23,0,21,0.0
+Honduras,2014,23,1,20,4.8
+Hungary,1934,22,5,17,22.7
+Hungary,1938,22,2,20,9.1
+Hungary,1954,22,0,22,0.0
+Hungary,1958,22,0,22,0.0
+Hungary,1962,22,0,21,0.0
+Hungary,1966,22,0,22,0.0
+Hungary,1978,22,0,22,0.0
+Hungary,1982,22,0,22,0.0
+Hungary,1986,22,0,22,0.0
+Iceland,2018,23,0,23,0.0
+Iran,1978,22,0,20,0.0
+Iran,1998,22,0,22,0.0
+Iran,2006,23,1,22,4.3
+Iran,2014,23,1,22,4.3
+Iran,2018,23,1,17,5.6
+Iran,2022,25,0,19,0.0
+Iran,2026,26,0,12,0.0
+Iraq,1986,22,0,22,0.0
+Iraq,2026,26,3,14,17.6
+Israel,1970,22,10,9,52.6
+Italy,1934,22,7,15,31.8
+Italy,1938,22,1,21,4.5
+Italy,1950,22,0,22,0.0
+Italy,1954,22,0,22,0.0
+Italy,1962,22,4,18,18.2
+Italy,1966,22,0,21,0.0
+Italy,1970,22,0,22,0.0
+Italy,1974,22,1,21,4.5
+Italy,1978,22,1,21,4.5
+Italy,1982,22,1,20,4.8
+Italy,1986,22,0,22,0.0
+Italy,1990,22,0,22,0.0
+Italy,1994,22,0,21,0.0
+Italy,1998,22,1,21,4.5
+Italy,2002,23,0,23,0.0
+Italy,2006,23,2,21,8.7
+Italy,2010,23,1,22,4.3
+Italy,2014,23,3,20,13.0
+Ivory Coast,2006,23,3,20,13.0
+Ivory Coast,2010,23,0,20,0.0
+Ivory Coast,2014,23,0,22,0.0
+Jamaica,1998,22,8,14,36.4
+Japan,1998,22,1,20,4.8
+Japan,2002,23,1,22,4.3
+Japan,2006,23,1,22,4.3
+Japan,2010,23,1,18,5.3
+Japan,2014,23,0,18,0.0
+Japan,2018,23,0,19,0.0
+Japan,2022,26,1,17,5.6
+Japan,2026,26,1,19,5.0
+Jordan,2026,26,0,4,0.0
+Kuwait,1982,22,1,20,4.8
+Mexico,1930,17,1,14,6.7
+Mexico,1950,22,0,22,0.0
+Mexico,1954,22,1,20,4.8
+Mexico,1958,22,1,19,5.0
+Mexico,1962,22,0,21,0.0
+Mexico,1966,22,0,19,0.0
+Mexico,1970,22,0,20,0.0
+Mexico,1978,22,0,19,0.0
+Mexico,1986,22,0,19,0.0
+Mexico,1994,22,1,21,4.5
+Mexico,1998,22,0,21,0.0
+Mexico,2002,23,1,21,4.5
+Mexico,2006,23,2,21,8.7
+Mexico,2010,23,1,18,5.3
+Mexico,2014,23,0,20,0.0
+Mexico,2018,23,0,21,0.0
+Mexico,2022,26,1,21,4.5
+Mexico,2026,26,0,19,0.0
+Morocco,1970,19,0,17,0.0
+Morocco,1986,22,0,20,0.0
+Morocco,1994,22,0,22,0.0
+Morocco,1998,22,2,20,9.1
+Morocco,2018,23,5,16,23.8
+Morocco,2022,26,4,19,17.4
+Morocco,2026,26,6,17,26.1
+Netherlands,1934,22,2,19,9.5
+Netherlands,1938,22,0,22,0.0
+Netherlands,1974,22,0,22,0.0
+Netherlands,1978,22,0,22,0.0
+Netherlands,1990,22,5,17,22.7
+Netherlands,1994,22,2,20,9.1
+Netherlands,1998,22,4,18,18.2
+Netherlands,2006,23,0,23,0.0
+Netherlands,2010,23,0,23,0.0
+Netherlands,2014,23,1,22,4.3
+Netherlands,2022,26,0,26,0.0
+Netherlands,2026,26,0,26,0.0
+New Zealand,1982,22,10,12,45.5
+New Zealand,2010,23,0,22,0.0
+New Zealand,2026,26,0,26,0.0
+Nigeria,1994,22,1,21,4.5
+Nigeria,1998,22,0,22,0.0
+Nigeria,2002,23,1,22,4.3
+Nigeria,2010,23,0,22,0.0
+Nigeria,2014,23,0,20,0.0
+Nigeria,2018,23,2,18,10.0
+North Korea,1966,22,1,15,6.2
+North Korea,2010,23,0,0,
+Northern Ireland,1958,22,0,0,
+Northern Ireland,1982,22,1,0,100.0
+Northern Ireland,1986,22,1,0,100.0
+Norway,1938,22,0,21,0.0
+Norway,1994,22,1,20,4.8
+Norway,1998,22,1,21,4.5
+Norway,2026,26,1,17,5.6
+Panama,2018,23,0,21,0.0
+Panama,2026,26,0,21,0.0
+Paraguay,1930,22,0,20,0.0
+Paraguay,1950,22,0,18,0.0
+Paraguay,1958,22,0,20,0.0
+Paraguay,1986,22,2,19,9.5
+Paraguay,1998,22,1,20,4.8
+Paraguay,2002,23,1,21,4.5
+Paraguay,2006,23,1,20,4.8
+Paraguay,2010,23,1,21,4.5
+Paraguay,2026,26,2,18,10.0
+Peru,1930,22,0,21,0.0
+Peru,1970,22,0,21,0.0
+Peru,1978,22,2,18,10.0
+Peru,1982,22,1,20,4.8
+Peru,2018,23,0,23,0.0
+Poland,1938,22,1,20,4.8
+Poland,1974,22,0,22,0.0
+Poland,1978,22,0,22,0.0
+Poland,1982,22,0,22,0.0
+Poland,1986,22,0,22,0.0
+Poland,2002,23,1,22,4.3
+Poland,2006,23,0,22,0.0
+Poland,2018,23,2,21,8.7
+Poland,2022,26,2,24,7.7
+Portugal,1966,22,3,16,15.8
+Portugal,1986,22,0,19,0.0
+Portugal,2002,23,2,21,8.7
+Portugal,2006,23,2,21,8.7
+Portugal,2010,23,0,12,0.0
+Portugal,2014,23,1,15,6.2
+Portugal,2018,23,5,13,27.8
+Portugal,2022,26,4,19,17.4
+Portugal,2026,26,1,24,4.0
+Qatar,2022,26,0,20,0.0
+Qatar,2026,26,1,13,7.1
+Republic of Ireland,1990,22,16,5,76.2
+Republic of Ireland,1994,22,15,6,71.4
+Republic of Ireland,2002,23,11,12,47.8
+Romania,1930,15,2,13,13.3
+Romania,1934,22,5,17,22.7
+Romania,1938,22,3,19,13.6
+Romania,1970,22,0,21,0.0
+Romania,1990,22,0,22,0.0
+Romania,1994,22,0,22,0.0
+Romania,1998,22,0,22,0.0
+Russia,1994,22,0,13,0.0
+Russia,2002,23,0,19,0.0
+Russia,2014,23,0,19,0.0
+Russia,2018,23,0,18,0.0
+Saudi Arabia,1994,22,0,20,0.0
+Saudi Arabia,1998,22,0,19,0.0
+Saudi Arabia,2002,23,0,18,0.0
+Saudi Arabia,2006,23,0,19,0.0
+Saudi Arabia,2018,23,0,21,0.0
+Saudi Arabia,2022,26,0,22,0.0
+Saudi Arabia,2026,26,0,4,0.0
+Scotland,1954,22,0,0,
+Scotland,1958,22,1,0,100.0
+Scotland,1974,22,0,0,
+Scotland,1978,22,0,0,
+Scotland,1982,22,1,0,100.0
+Scotland,1986,22,2,0,100.0
+Scotland,1990,22,1,0,100.0
+Scotland,1998,22,0,0,
+Scotland,2026,26,1,0,100.0
+Senegal,2002,23,3,20,13.0
+Senegal,2018,23,0,21,0.0
+Senegal,2022,26,2,22,8.3
+Senegal,2026,26,3,20,13.0
+Serbia,2010,23,0,21,0.0
+Serbia,2018,23,0,22,0.0
+Serbia,2022,26,0,25,0.0
+Serbia and Montenegro,2006,23,0,0,
+Slovakia,2010,23,0,23,0.0
+Slovenia,2002,23,0,20,0.0
+Slovenia,2010,23,0,22,0.0
+South Africa,1998,23,2,21,8.7
+South Africa,2002,23,3,19,13.6
+South Africa,2010,23,0,23,0.0
+South Africa,2026,26,0,22,0.0
+South Korea,1954,20,15,3,83.3
+South Korea,1986,22,0,22,0.0
+South Korea,1990,22,0,22,0.0
+South Korea,1994,22,0,21,0.0
+South Korea,1998,22,0,21,0.0
+South Korea,2002,23,1,21,4.5
+South Korea,2006,23,0,20,0.0
+South Korea,2010,23,0,0,
+South Korea,2014,23,0,0,
+South Korea,2018,23,0,0,
+South Korea,2022,26,0,18,0.0
+South Korea,2026,26,0,0,
+Soviet Union,1958,22,0,4,0.0
+Soviet Union,1962,22,0,1,0.0
+Soviet Union,1966,22,0,1,0.0
+Soviet Union,1970,22,0,0,
+Soviet Union,1982,22,1,4,20.0
+Soviet Union,1986,22,1,1,50.0
+Soviet Union,1990,22,1,0,100.0
+Spain,1934,22,1,17,5.6
+Spain,1950,22,0,17,0.0
+Spain,1962,22,4,16,20.0
+Spain,1966,22,0,19,0.0
+Spain,1978,22,1,17,5.6
+Spain,1982,22,1,16,5.9
+Spain,1986,22,0,18,0.0
+Spain,1990,22,0,19,0.0
+Spain,1994,22,0,22,0.0
+Spain,1998,22,1,20,4.8
+Spain,2002,23,1,19,5.0
+Spain,2006,23,2,19,9.5
+Spain,2010,23,0,21,0.0
+Spain,2014,23,1,18,5.3
+Spain,2018,23,1,16,5.9
+Spain,2022,26,4,18,18.2
+Spain,2026,26,2,20,9.1
+Sweden,1934,23,0,21,0.0
+Sweden,1938,22,0,22,0.0
+Sweden,1950,22,0,22,0.0
+Sweden,1958,22,0,22,0.0
+Sweden,1970,22,0,22,0.0
+Sweden,1974,22,0,22,0.0
+Sweden,1978,22,0,22,0.0
+Sweden,1990,22,0,21,0.0
+Sweden,1994,22,0,22,0.0
+Sweden,2002,23,1,22,4.3
+Sweden,2006,23,1,22,4.3
+Sweden,2018,23,0,23,0.0
+Sweden,2026,26,1,25,3.8
+Switzerland,1934,23,0,22,0.0
+Switzerland,1938,22,4,18,18.2
+Switzerland,1950,22,3,19,13.6
+Switzerland,1954,22,2,20,9.1
+Switzerland,1962,22,2,20,9.1
+Switzerland,1966,22,0,22,0.0
+Switzerland,1994,22,2,20,9.1
+Switzerland,2006,23,3,20,13.0
+Switzerland,2010,23,2,19,9.5
+Switzerland,2014,23,1,21,4.5
+Switzerland,2018,23,4,19,17.4
+Switzerland,2022,26,2,24,7.7
+Switzerland,2026,26,3,22,12.0
+Togo,2006,23,6,17,26.1
+Trinidad and Tobago,2006,23,5,18,21.7
+Tunisia,1978,22,0,20,0.0
+Tunisia,1998,22,1,21,4.5
+Tunisia,2002,23,2,21,8.7
+Tunisia,2006,23,8,15,34.8
+Tunisia,2018,23,0,22,0.0
+Tunisia,2022,26,1,25,3.8
+Tunisia,2026,26,0,21,0.0
+Turkey,1954,22,1,20,4.8
+Turkey,2002,23,5,18,21.7
+Türkiye,2026,26,12,0,100.0
+USA,2026,26,24,0,100.0
+Ukraine,2006,23,0,20,0.0
+United Arab Emirates,1990,22,0,22,0.0
+United States,1930,16,6,10,37.5
+United States,1934,19,7,12,36.8
+United States,1950,18,6,12,33.3
+United States,1990,22,2,20,9.1
+United States,1994,22,7,15,31.8
+United States,1998,22,7,15,31.8
+United States,2002,23,5,18,21.7
+United States,2006,23,1,22,4.3
+United States,2010,23,5,18,21.7
+United States,2014,23,7,16,30.4
+United States,2022,26,10,16,38.5
+Uruguay,1930,22,1,20,4.8
+Uruguay,1950,22,1,21,4.5
+Uruguay,1954,22,1,20,4.8
+Uruguay,1962,22,1,21,4.5
+Uruguay,1966,22,2,20,9.1
+Uruguay,1970,22,0,22,0.0
+Uruguay,1974,22,0,21,0.0
+Uruguay,1986,22,0,20,0.0
+Uruguay,1990,22,0,21,0.0
+Uruguay,2002,23,0,22,0.0
+Uruguay,2010,23,1,20,4.8
+Uruguay,2014,23,1,20,4.8
+Uruguay,2018,23,0,21,0.0
+Uruguay,2022,26,0,25,0.0
+Uruguay,2026,26,0,23,0.0
+Uzbekistan,2026,26,0,21,0.0
+Wales,1958,22,0,0,
+Wales,2022,26,0,0,
+West Germany,1954,22,3,0,100.0
+West Germany,1958,22,0,0,
+West Germany,1962,22,1,0,100.0
+West Germany,1966,22,3,0,100.0
+West Germany,1970,22,3,0,100.0
+West Germany,1974,22,1,0,100.0
+West Germany,1978,22,0,0,
+West Germany,1982,22,0,1,0.0
+West Germany,1986,22,0,1,0.0
+West Germany,1990,22,0,3,0.0
+Yugoslavia,1930,17,0,1,0.0
+Yugoslavia,1950,22,0,2,0.0
+Yugoslavia,1954,22,0,1,0.0
+Yugoslavia,1958,22,0,1,0.0
+Yugoslavia,1962,22,1,0,100.0
+Yugoslavia,1974,22,0,0,
+Yugoslavia,1982,22,0,1,0.0
+Yugoslavia,1990,22,1,0,100.0
+Yugoslavia,1998,22,1,0,100.0
+Zaire,1974,22,12,0,100.0

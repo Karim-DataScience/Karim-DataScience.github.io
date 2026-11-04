@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcours | Karim Merkache</title>
+<meta name="description" content="Écoles, matières étudiées et stages de Karim Merkache.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B3BFF'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23fff'/%3E%3Crect x='18' y='18' width='6' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDF0F2;--ink:#101820;--mute:#55616B;--line:#CBD2D8;--cobalt:#2B3BFF;--amber:#FFB000;--card:#F7F9FA;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--text)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;padding:16px 24px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);font:600 .95rem var(--display);display:flex;justify-content:space-between}
+nav a{text-decoration:none}
+.top{padding:140px 0 60px}
+.top h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;max-width:13ch}
+.top p{margin-top:20px;max-width:34em;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.facts b{display:block;font:800 2.2rem/1 var(--display);color:var(--cobalt)}
+.facts span{font-size:.95rem;color:var(--mute)}
+.scene{height:360vh;position:relative}
+.scene.short{height:300vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 24px 30px;max-width:1080px;margin:0 auto}
+.stick h2{font-size:clamp(1.8rem,4.4vw,3.2rem);font-weight:800;max-width:20ch}
+.stick p.c{margin-top:10px;max-width:36em;color:var(--mute);min-height:5.2em}
+.big{font:800 clamp(3rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em;color:var(--cobalt);margin:18px 0 6px}
+.axis{position:relative;height:84px;margin-top:10px;border-bottom:3px solid var(--ink)}
+.tick{position:absolute;bottom:0;width:12px;height:12px;margin-left:-6px;background:var(--line);transition:background .15s,height .15s}
+.tick.on{background:var(--cobalt);height:30px}
+.tick.now{background:var(--amber);height:62px}
+.lab{position:absolute;bottom:-28px;font:600 .8rem var(--display);color:var(--mute);transform:translateX(-50%)}
+.bars{display:flex;align-items:flex-end;gap:48px;height:42vh;margin-top:22px;border-bottom:3px solid var(--ink)}
+.bar{flex:1;max-width:230px;background:var(--cobalt);height:0;position:relative}
+.bar.b2{background:var(--amber)}
+.bar b{position:absolute;top:-2.6rem;left:0;font:800 2.3rem var(--display)}
+.bar i{position:absolute;bottom:-2.4rem;left:0;font:500 .95rem/1.2 var(--display);font-style:normal;white-space:nowrap;color:var(--mute)}
+.bars+.sp{height:46px}
+.sec{padding:80px 0 0}
+.sec h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:12px}
+.sec ul{padding-left:1.1em}.sec li{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.two div{background:var(--card);padding:20px;border-left:4px solid var(--amber)}
+.two b{font:800 1.9rem/1 var(--display);color:var(--cobalt);display:block;margin-bottom:6px}
+.links{display:flex;gap:20px;flex-wrap:wrap;font:600 1.05rem var(--display);margin-top:20px}
+footer{margin-top:90px;background:var(--ink);color:var(--paper);padding:48px 0;font:500 1rem var(--display)}
+footer a{margin-right:20px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.bars{gap:20px}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);padding:20px;border-left:4px solid var(--amber)}
+.card h3{font:800 1.25rem/1.2 var(--display);margin-bottom:6px}
+.card p{font-size:1rem;color:var(--ink)}
+.card .st{display:block;margin-top:8px;font-size:.92rem;color:var(--mute)}
+.when{font:600 .95rem var(--display);color:var(--cobalt)}
+.steps2{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.steps2 span{padding:8px 12px;border:2px solid var(--line);font:600 .95rem var(--display);transition:all .2s}
+.steps2 span.on{border-color:var(--cobalt);background:var(--cobalt);color:#fff}
+.rail{position:relative;height:90px;margin-top:30px}
+.rail:before{content:"";position:absolute;left:6%;right:6%;top:44px;height:4px;background:var(--ink)}
+.stn{position:absolute;top:30px;width:32px;height:32px;margin-left:-16px;background:var(--paper);border:4px solid var(--ink)}
+.stn em{position:absolute;top:42px;left:50%;transform:translateX(-50%);font:600 .9rem var(--display);font-style:normal;white-space:nowrap}
+.bike{position:absolute;top:34px;width:24px;height:24px;margin-left:-12px;background:var(--cobalt);border-radius:50%}
+.res{margin-top:44px;padding:14px;border-left:4px solid var(--cobalt);background:var(--card);font:600 1.05rem var(--display);opacity:0;transition:opacity .3s}
+/*km-dark*/.tgl{font:600 .9rem var(--display);background:none;border:2px solid var(--ink);color:var(--ink);padding:6px 10px;cursor:pointer;margin-left:16px}
+.gauge .z1,.gauge .z2{color:#101820}
+table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}.tw{overflow-x:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
+:root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
+</style>
+<script src="site.js"></script></head>
+<body>
+<nav><a href="index.html">← Karim Merkache</a><span style="display:flex;gap:20px"><a href="index.html#projets">Projets</a><a href="parcours.html">Parcours</a></span></nav><header class="top"><div class="wrap"><h1>Parcours</h1><p>Prépa, passerelle, BUT puis Bac+5 en alternance : ce que j’ai étudié dans chaque école, et ce que j’ai fait en stage.</p></div></header><main class="wrap"><h2 style="font:800 1.6rem var(--display);margin-top:20px">Formation</h2><section class="sec"><span class="when">2025 – 2027</span><h2 style="margin:4px 0 4px">ESIEE-IT (Pontoise)</h2><p style="color:var(--mute)">E3IN, parcours IA et Big Data : diplôme Bac+5 visé par le ministère de l’Enseignement supérieur, préparé en alternance.</p><ul><li>1<sup>re</sup> année (M1, Bac+4) : Python pour l’analyse de données, bases de données, Machine Learning (scikit-learn), Spark et Hadoop, Data Warehouse et Data Lake, Power BI, réseaux et cloud, API, Linux, gestion de projet agile.</li><li>2<sup>e</sup> année : data engineering, Deep Learning, traitement du langage naturel, vision par ordinateur, IA générative et Agentic AI, DataOps et MLOps, recherche et indexation de données massives, web sémantique, sécurité des données et des modèles, Green AI, RGPD, IoT, mémoire professionnel.</li></ul></section><section class="sec"><span class="when">2023 – 2024</span><h2 style="margin:4px 0 4px">IUT de Villetaneuse, BUT Science des données (3<sup>e</sup> année)</h2><p style="color:var(--mute)">Grade de Licence. Stage de trois mois chez OneTech Engineering France.</p><ul><li>Statistiques décisionnelles, probabilités appliquées, Machine Learning.</li><li>Python, R et SQL ; data visualisation avec Power BI et Tableau ; traitement de données massives.</li><li>Projets tutorés en équipe sur des problématiques métiers réelles.</li></ul></section><section class="sec"><span class="when">2022 – 2023</span><h2 style="margin:4px 0 4px">IUT de Villetaneuse, année passerelle</h2><p style="color:var(--mute)">Une année intensive qui rattrape les programmes de BUT 1 et BUT 2 pour intégrer la 3<sup>e</sup> année.</p><ul><li>Programmation en Java et Python, développement web.</li><li>Bases de données, réseaux et sécurité.</li><li>Gestion de projet et méthode Scrum. Stage full-stack de deux mois chez FoodEatUp.</li></ul></section><section class="sec"><span class="when">2020 – 2022</span><h2 style="margin:4px 0 4px">Lycée Saint-Exupéry, Mantes-la-Jolie</h2><p style="color:var(--mute)">Classes préparatoires aux grandes écoles, MPSI puis MP.</p><ul><li>Mathématiques, physique et sciences de l’ingénieur : la base de ma rigueur en statistiques et en modélisation.</li></ul></section><h2 style="font:800 1.6rem var(--display);margin-top:70px">Expériences</h2><section class="sec"><span class="when">juil. – sept. 2026</span><h2 style="margin:4px 0 4px">Makers Initiatives – Stagiaire Data & IA</h2><p style="color:var(--mute)">À distance, 3 mois. Refonte du socle back-end d’une plateforme de mise en relation mentor/mentoré, qui compte plusieurs centaines de profils. Le moteur est resté au stade de prototype et de tests.</p><ul><li>Migration d’une infrastructure basée sur Google Sheets vers PostgreSQL et Supabase, avec un schéma modulaire (administrateurs, mentors, mentorés).</li><li>Pipelines ETL en Python et API REST avec FastAPI.</li><li>Moteur de matching paramétrable : analyse sémantique, embeddings, re-ranking et modèles de langage, avec des indicateurs pour mesurer la qualité des recommandations. Dans les tests, le calcul passe de plusieurs minutes à quelques secondes grâce aux embeddings calculés à l’inscription.</li><li>Documentation technique complète : schémas, endpoints, architecture.</li></ul></section><section class="sec"><span class="when">juil. – sept. 2024</span><h2 style="margin:4px 0 4px">OneTech Engineering France – Stagiaire Data Scientist</h2><p style="color:var(--mute)">Colombes, 3 mois, sur site. Pipeline automatisé d’analyse de documents commerciaux.</p><ul><li>Extraction du texte par OCR avec AWS Textract, nettoyage et structuration avec Pandas, sur un échantillon d’une dizaine de documents.</li><li>Modèles de Machine Learning pour améliorer la qualité des labels.</li><li>Revue des choix techniques avec un consultant externe et rapport technique détaillé.</li></ul></section><section class="sec"><span class="when">juil. – août 2023</span><h2 style="margin:4px 0 4px">FoodEatUp – Stagiaire développeur full-stack</h2><p style="color:var(--mute)">Levallois-Perret, 2 mois, hybride. Module « Simply HACCP » de conformité sanitaire.</p><ul><li>Conception de la base de données, développement back-end avec Laravel (PHP).</li><li>Intégration des maquettes Figma et document de transfert de compétences.</li></ul></section><section class="sec"><h2>Langue</h2><p>Anglais : capacité professionnelle fonctionnelle (score Duolingo de 115, janvier 2026).</p></section></main><footer><div class="wrap"><a href="index.html">← Retour au portfolio</a><a href="https://www.linkedin.com/in/karim-m-data">LinkedIn</a><a href="https://github.com/Karim-DataScience">GitHub</a></div></footer>
+</body>
+</html>

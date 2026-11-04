@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'explorateur — binationalité en direct, sans backend</title>
+<meta name="description" content="94 pays, 23 éditions de Coupe du Monde, interrogés en SQL directement dans votre navigateur via DuckDB-WASM — aucun serveur, aucune API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+  window.tailwind = window.tailwind || {};
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: '#0b0b0a', panel: '#141311', paper: '#f4efe4',
+          muted: '#948d7f', line: 'rgba(244,239,228,0.14)', accent: '#ff3d1f',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['"Lora"', 'serif'],
+          mono: ['"Space Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background:#0b0b0a; color:#f4efe4; }
+  ::selection { background:#ff3d1f; color:#0b0b0a; }
+  .hairline { border-color: rgba(244,239,228,0.14); }
+  select, input, textarea { background:#141311; color:#f4efe4; }
+  select:focus, textarea:focus { outline: 2px solid #ff3d1f; outline-offset: 2px; }
+  .dot { width:8px; height:8px; border-radius:999px; display:inline-block; }
+  .blink { animation: blink 1.1s steps(2, jump-none) infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+  ::-webkit-scrollbar { height:8px; width:8px; }
+  ::-webkit-scrollbar-thumb { background:#948d7f; }
+</style>
+</head>
+<body class="font-body">
+
+<header class="px-5 md:px-10 py-6 border-b hairline">
+  <div class="flex items-center justify-between font-mono text-[10px] md:text-xs uppercase tracking-widest text-muted">
+    <a href="index.html" class="hover:text-accent">← Le Passeport &amp; le Ballon</a>
+    <span id="status-line" class="flex items-center gap-2">
+      <span id="status-dot" class="dot bg-muted blink"></span>
+      <span id="status-text">Initialisation de DuckDB-WASM…</span>
+    </span>
+  </div>
+  <h1 class="font-display font-900 text-3xl md:text-5xl mt-4 leading-tight">
+    L'explorateur<span class="text-accent">.</span>
+  </h1>
+  <p class="text-paper/70 max-w-2xl mt-3">
+    94 pays, 23 éditions de Coupe du Monde (1930-2026) — chargés en un seul CSV de 30 Ko et interrogés
+    <strong class="text-paper">en SQL, en direct dans votre navigateur</strong>, via
+    <a href="https://duckdb.org/docs/api/wasm/overview.html" target="_blank" rel="noopener" class="text-accent hover:underline">DuckDB-WASM</a>.
+    Aucun serveur, aucune API, aucune donnée qui quitte votre machine.
+  </p>
+</header>
+
+<main class="px-5 md:px-10 py-10 grid grid-cols-12 gap-8">
+
+  <!-- ============ EXPLORATEUR PAR PAYS ============ -->
+  <section class="col-span-12 lg:col-span-7">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-muted mb-3">01 — Trajectoire d'un pays</p>
+    <div class="flex flex-wrap items-center gap-3 mb-6">
+      <select id="country-select" disabled class="border hairline px-3 py-2 font-mono text-sm min-w-[220px] disabled:opacity-40">
+        <option>Chargement…</option>
+      </select>
+      <span class="font-mono text-[11px] text-muted">taux de binationalité, par édition disputée</span>
+    </div>
+    <div class="border hairline p-4 md:p-6" style="height:340px;">
+      <canvas id="country-chart"></canvas>
+    </div>
+    <p id="country-caption" class="font-mono text-[11px] text-muted mt-3 leading-relaxed"></p>
+  </section>
+
+  <!-- ============ CLASSEMENT LIVE ============ -->
+  <section class="col-span-12 lg:col-span-5">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-muted mb-3">02 — Édition la plus binationale, par pays</p>
+    <p class="text-paper/70 text-sm mb-4">
+      Requête recalculée en direct : pour chaque pays ayant disputé au moins 3 Coupes du Monde,
+      quelle a été son édition la plus binationale ?
+    </p>
+    <div id="leaderboard" class="font-mono text-xs space-y-1.5 max-h-[340px] overflow-y-auto pr-2"></div>
+  </section>
+
+  <!-- ============ SQL LIBRE ============ -->
+  <section class="col-span-12 mt-6 pt-10 border-t hairline">
+    <p class="font-mono text-[11px] uppercase tracking-widest text-muted mb-3">03 — Votre propre requête</p>
+    <p class="text-paper/70 text-sm mb-4 max-w-2xl">
+      La table <code class="text-accent">squads(country, edition, n_players, n_binational, n_local, binational_rate_pct)</code>
+      est chargée en entier dans DuckDB-WASM. Modifiez la requête ci-dessous et exécutez-la — tout tourne
+      localement, dans l'onglet.
+    </p>
+    <textarea id="sql-input" rows="4" spellcheck="false"
+      class="w-full border hairline px-4 py-3 font-mono text-sm leading-relaxed resize-y"
+    >select country, edition, binational_rate_pct
+from squads
+where binational_rate_pct > 30
+order by binational_rate_pct desc
+limit 15;</textarea>
+    <div class="flex items-center gap-3 mt-3">
+      <button id="run-sql" class="font-mono text-xs uppercase tracking-widest bg-accent text-ink px-5 py-2.5 hover:opacity-90 disabled:opacity-30" disabled>
+        Exécuter →
+      </button>
+      <span id="sql-timing" class="font-mono text-[11px] text-muted"></span>
+    </div>
+    <div class="mt-4 border hairline overflow-x-auto">
+      <table class="w-full font-mono text-xs" id="sql-result"></table>
+    </div>
+  </section>
+
+  <div class="col-span-12 pt-8 mt-4 border-t hairline font-mono text-[10px] text-muted flex flex-wrap justify-between gap-2">
+    <span>Données : export du notebook d'étude (Fjelstul World Cup Database + Wikidata P19 + openfootball, voir la bibliographie du site principal)</span>
+    <span>DuckDB-WASM via jsDelivr, chargement ESM + Web Worker</span>
+  </div>
+
+</main>
+
+<script type="module">
+import * as duckdb from 'https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.29.0/+esm';
+
+const statusDot = document.getElementById('status-dot');
+const statusText = document.getElementById('status-text');
+const countrySelect = document.getElementById('country-select');
+const runSqlBtn = document.getElementById('run-sql');
+
+function setStatus(text, color) {
+  statusText.textContent = text;
+  statusDot.className = 'dot ' + color;
+}
+
+let db, conn;
+
+async function boot() {
+  try {
+    const CDN_BUNDLES = duckdb.getJsDelivrBundles();
+    const bundle = await duckdb.selectBundle(CDN_BUNDLES);
+    const workerUrl = URL.createObjectURL(
+      new Blob([`importScripts("${bundle.mainWorker}");`], { type: 'text/javascript' })
+    );
+    const worker = new Worker(workerUrl);
+    const logger = new duckdb.ConsoleLogger(duckdb.LogLevel.WARNING);
+    db = new duckdb.AsyncDuckDB(logger, worker);
+    await db.instantiate(bundle.mainModule, bundle.pthreadWorker);
+    URL.revokeObjectURL(workerUrl);
+
+    conn = await db.connect();
+    const csvResp = await fetch('country_summary_for_duckdb.csv');
+    if (!csvResp.ok) throw new Error(`country_summary_for_duckdb.csv introuvable (HTTP ${csvResp.status}) — servez ce fichier depuis le même dossier que le CSV, pas en double-clic (file://)`);
+    const csvBuffer = new Uint8Array(await csvResp.arrayBuffer());
+    await db.registerFileBuffer('country_summary_for_duckdb.csv', csvBuffer);
+    await conn.query(`
+      CREATE TABLE squads AS
+      SELECT * FROM read_csv_auto('country_summary_for_duckdb.csv')
+    `);
+
+    setStatus('DuckDB-WASM prêt — 537 lignes chargées', 'bg-accent');
+    runSqlBtn.disabled = false;
+    await populateCountries();
+    await runLeaderboard();
+  } catch (err) {
+    console.error(err);
+    setStatus('Échec du chargement (voir la console)', 'bg-red-500');
+  }
+}
+
+async function populateCountries() {
+  const res = await conn.query(`
+    SELECT country, COUNT(*) n FROM squads GROUP BY country HAVING n >= 3 ORDER BY country
+  `);
+  const rows = res.toArray();
+  countrySelect.innerHTML = rows.map(r => `<option value="${r.country}">${r.country}</option>`).join('');
+  countrySelect.disabled = false;
+  const preset = rows.find(r => r.country === 'France') ? 'France' : rows[0]?.country;
+  if (preset) { countrySelect.value = preset; await drawCountry(preset); }
+  countrySelect.addEventListener('change', e => drawCountry(e.target.value));
+}
+
+let chart;
+async function drawCountry(country) {
+  const res = await conn.query(`
+    SELECT edition, binational_rate_pct, n_players, n_binational
+    FROM squads WHERE country = '${country.replace(/'/g, "''")}'
+    ORDER BY edition
+  `);
+  const rows = res.toArray();
+  const ctx = document.getElementById('country-chart');
+  const data = {
+    labels: rows.map(r => String(r.edition)),
+    datasets: [{
+      label: country, data: rows.map(r => r.binational_rate_pct),
+      borderColor: '#ff3d1f', backgroundColor: 'rgba(255,61,31,0.12)',
+      borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#ff3d1f',
+      tension: 0.15, fill: true,
+    }]
+  };
+  if (chart) chart.destroy();
+  chart = new Chart(ctx, {
+    type: 'line', data,
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { ticks: { color: '#948d7f', font: { family: 'Space Mono', size: 10 } }, grid: { color: 'rgba(244,239,228,0.08)' } },
+        y: { ticks: { color: '#948d7f', font: { family: 'Space Mono', size: 10 }, callback: v => v + '%' }, grid: { color: 'rgba(244,239,228,0.08)' } },
+      }
+    }
+  });
+  const last = rows[rows.length - 1];
+  document.getElementById('country-caption').textContent =
+    `Dernière édition disputée : ${last.edition} — ${last.n_binational}/${last.n_players} joueurs binationaux (${last.binational_rate_pct}%).`;
+}
+
+async function runLeaderboard() {
+  const res = await conn.query(`
+    WITH ranked AS (
+      SELECT country, edition, binational_rate_pct,
+             ROW_NUMBER() OVER (PARTITION BY country ORDER BY binational_rate_pct DESC) rn,
+             COUNT(*) OVER (PARTITION BY country) n_editions
+      FROM squads
+    )
+    SELECT country, edition, binational_rate_pct
+    FROM ranked WHERE rn = 1 AND n_editions >= 3
+    ORDER BY binational_rate_pct DESC LIMIT 20
+  `);
+  const rows = res.toArray();
+  const max = Math.max(...rows.map(r => r.binational_rate_pct));
+  document.getElementById('leaderboard').innerHTML = rows.map(r => `
+    <div class="flex items-center gap-3">
+      <span class="w-24 truncate text-paper/80">${r.country}</span>
+      <div class="flex-1 h-4 bg-panel relative">
+        <div class="h-full bg-accent" style="width:${(r.binational_rate_pct / max * 100).toFixed(1)}%"></div>
+      </div>
+      <span class="w-16 text-right text-muted">${r.binational_rate_pct}%</span>
+      <span class="w-12 text-right text-muted/60">${r.edition}</span>
+    </div>
+  `).join('');
+}
+
+runSqlBtn.addEventListener('click', async () => {
+  const q = document.getElementById('sql-input').value.trim().replace(/;$/, '');
+  const timingEl = document.getElementById('sql-timing');
+  const tableEl = document.getElementById('sql-result');
+  try {
+    const t0 = performance.now();
+    const res = await conn.query(q);
+    const ms = (performance.now() - t0).toFixed(1);
+    const rows = res.toArray();
+    const cols = res.schema.fields.map(f => f.name);
+    timingEl.textContent = `${rows.length} lignes — ${ms} ms, exécuté localement`;
+    tableEl.innerHTML =
+      '<thead><tr class="border-b hairline">' +
+      cols.map(c => `<th class="text-left px-3 py-2 text-accent">${c}</th>`).join('') +
+      '</tr></thead><tbody>' +
+      rows.map(r => '<tr class="border-b hairline/50">' +
+        cols.map(c => `<td class="px-3 py-1.5 text-paper/80">${r[c]}</td>`).join('') +
+        '</tr>').join('') +
+      '</tbody>';
+  } catch (err) {
+    timingEl.textContent = '';
+    tableEl.innerHTML = `<tr><td class="px-3 py-2 text-accent">Erreur SQL : ${err.message}</td></tr>`;
+  }
+});
+
+boot();
+</script>
+</body>
+</html>
