@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-format phishing detection | Karim Merkache</title>
+<meta name="description" content="Phishing and quishing detection pipeline (HTML, PDF, Word, Excel, QR codes): technology watch dissertation by Karim Merkache.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B3BFF'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23fff'/%3E%3Crect x='18' y='18' width='6' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#EDF0F2;--ink:#101820;--mute:#55616B;--line:#CBD2D8;--cobalt:#2B3BFF;--amber:#FFB000;--card:#F7F9FA;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--text)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;padding:16px 24px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);font:600 .95rem var(--display);display:flex;justify-content:space-between}
+nav a{text-decoration:none}
+.top{padding:140px 0 60px}
+.top h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;max-width:13ch}
+.top p{margin-top:20px;max-width:34em;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.facts b{display:block;font:800 2.2rem/1 var(--display);color:var(--cobalt)}
+.facts span{font-size:.95rem;color:var(--mute)}
+.scene{height:360vh;position:relative}
+.scene.short{height:300vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 24px 30px;max-width:1080px;margin:0 auto}
+.stick h2{font-size:clamp(1.8rem,4.4vw,3.2rem);font-weight:800;max-width:20ch}
+.stick p.c{margin-top:10px;max-width:36em;color:var(--mute);min-height:5.2em}
+.big{font:800 clamp(3rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em;color:var(--cobalt);margin:18px 0 6px}
+.axis{position:relative;height:84px;margin-top:10px;border-bottom:3px solid var(--ink)}
+.tick{position:absolute;bottom:0;width:12px;height:12px;margin-left:-6px;background:var(--line);transition:background .15s,height .15s}
+.tick.on{background:var(--cobalt);height:30px}
+.tick.now{background:var(--amber);height:62px}
+.lab{position:absolute;bottom:-28px;font:600 .8rem var(--display);color:var(--mute);transform:translateX(-50%)}
+.bars{display:flex;align-items:flex-end;gap:48px;height:42vh;margin-top:22px;border-bottom:3px solid var(--ink)}
+.bar{flex:1;max-width:230px;background:var(--cobalt);height:0;position:relative}
+.bar.b2{background:var(--amber)}
+.bar b{position:absolute;top:-2.6rem;left:0;font:800 2.3rem var(--display)}
+.bar i{position:absolute;bottom:-2.4rem;left:0;font:500 .95rem/1.2 var(--display);font-style:normal;white-space:nowrap;color:var(--mute)}
+.bars+.sp{height:46px}
+.sec{padding:80px 0 0}
+.sec h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:12px}
+.sec ul{padding-left:1.1em}.sec li{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.two div{background:var(--card);padding:20px;border-left:4px solid var(--amber)}
+.two b{font:800 1.9rem/1 var(--display);color:var(--cobalt);display:block;margin-bottom:6px}
+.links{display:flex;gap:20px;flex-wrap:wrap;font:600 1.05rem var(--display);margin-top:20px}
+footer{margin-top:90px;background:var(--ink);color:var(--paper);padding:48px 0;font:500 1rem var(--display)}
+footer a{margin-right:20px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.bars{gap:20px}}
+
+.gauge{position:relative;height:70px;margin-top:30px;display:flex;border:3px solid var(--ink)}
+.gauge span{display:flex;align-items:center;justify-content:center;font:600 .95rem var(--display)}
+.z1{width:50%;background:#D9E2DC}.z2{width:30%;background:var(--amber)}.z3{width:20%;background:var(--ink);color:var(--paper)}
+.needle{position:absolute;top:-16px;bottom:-16px;width:6px;margin-left:-3px;background:var(--cobalt)}
+.dec{font:800 clamp(2.6rem,9vw,6rem)/1 var(--display);margin:22px 0 4px}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:1rem}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}
+.tw{overflow-x:auto}
+.warn td{background:color-mix(in srgb,var(--amber) 25%,transparent)}
+.bar.mal{background:var(--amber)}
+/*km-dark*/.tgl{font:600 .9rem var(--display);background:none;border:2px solid var(--ink);color:var(--ink);padding:6px 10px;cursor:pointer;margin-left:16px}
+.gauge .z1,.gauge .z2{color:#101820}
+table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}.tw{overflow-x:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
+:root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
+</style>
+<script src="../../site.js"></script></head>
+<body>
+<nav><a href="../index.html">← Karim Merkache</a><a href="#liens">Code</a></nav>
+<header class="top"><div class="wrap">
+  <h1>Detecting booby-trapped files with AI</h1>
+  <p>Technology watch dissertation written as a pair at ESIEE-IT (class of 2027): a phishing and quishing detection pipeline on the CIC Trap4Phish 2025 dataset, iterated over ten versions up to a containerised demo API.</p>
+  <div class="facts">
+    <div><b>0.988</b><span>AUC on HTML</span></div>
+    <div><b>1.26 ms</b><span>per prediction</span></div>
+    <div><b>5</b><span>formats analysed</span></div>
+    <div><b>10</b><span>versions iterated</span></div>
+  </div>
+</div></header>
+
+<div class="scene short" id="s1"><div class="stick">
+  <h2>The strongest signal: phishing pages are tiny</h2>
+  <p class="c">The median malicious HTML page is 467 characters long, against 5,261 for a benign page. 80.7% of malicious pages fit entirely within BERT’s 512 tokens, against 23.5% of benign pages. LightGBM and DistilBERT both exploit this signal.</p>
+  <div class="bars" role="img" aria-label="Median HTML page size: 467 characters for phishing, 5,261 for a benign page">
+    <div class="bar mal" id="m1"><b id="mv1">0</b><i>Malicious page (median)</i></div>
+    <div class="bar" id="m2"><b id="mv2">0</b><i>Benign page (median)</i></div>
+  </div>
+  <div class="sp"></div>
+</div></div>
+
+<div class="scene short" id="s2"><div class="stick">
+  <h2>A score is not enough: you need a decision</h2>
+  <p class="c">Each file gets a calibrated score between 0 and 1 (Platt method). The decision layer applies two thresholds and returns the five most influential features (SHAP) so the analyst understands why.</p>
+  <div class="dec" id="dec">Allow</div>
+  <div class="gauge" aria-hidden="true"><span class="z1">Allow (&lt; 0.50)</span><span class="z2">Review (0.50 to 0.80)</span><span class="z3">Block</span><div class="needle" id="nd"></div></div>
+  <p class="c" id="sc" style="margin-top:34px;min-height:0">Score: 0.00</p>
+</div></div>
+
+<main class="wrap">
+<section class="sec"><h2>Results measured on the test set</h2>
+  <div class="tw"><table>
+    <tr><th>Model</th><th>Format</th><th>AUC</th><th>F1</th><th>Latency</th></tr>
+    <tr><td>LightGBM + Platt</td><td>HTML (40 features)</td><td>0.9881</td><td>0.9475</td><td>1,26 ms</td></tr>
+    <tr><td>DistilBERT</td><td>HTML (text)</td><td>0.9795</td><td>0.9050</td><td>~4 ms (GPU)</td></tr>
+    <tr><td>TF-IDF + Platt</td><td>HTML (text)</td><td>0.9790</td><td>0.8966</td><td>0,11 ms</td></tr>
+    <tr><td>MobileBERT</td><td>HTML (text)</td><td>0.9744</td><td>0.8723</td><td>~58 ms (CPU)</td></tr>
+    <tr><td>LightGBM</td><td>QR code (URL)</td><td>0.9814</td><td>0.9325</td><td>0,5 ms</td></tr>
+    <tr class="warn"><td>LightGBM</td><td>Word and Excel</td><td>1.000</td><td>1.000</td><td>0,5 ms</td></tr>
+  </table></div>
+  <p style="margin-top:14px;color:var(--mute);font-size:.98rem">The Word and Excel rows are highlighted on purpose: a perfect score here signals a format bias (OOXML versus VBA), not a real signal. I document it rather than present it as a result. 5-fold cross-validation on HTML gives 0.9855 ± 0.0023.</p>
+</section>
+
+<section class="sec"><h2>Ten versions, each fixing a real problem</h2>
+  <ul>
+    <li>A data-leakage audit revealed that the file path encoded the word “Malicious”. It had to be removed before trusting any score.</li>
+    <li>The QR-code dataset was loaded incorrectly because of a hidden control character. After the fix and a SHA-256 split, AUC went from 0.66 to 0.98.</li>
+    <li>MobileBERT plateaued at 0.80 AUC because the text was truncated to 3,000 characters. With 8,000 characters and 5 epochs, it reaches 0.97.</li>
+    <li>A feature (<code>macro_present</code>) correlated at 0.9997 with the label was removed.</li>
+  </ul>
+</section>
+
+<section class="sec"><h2>From experiment to demonstration</h2>
+  <ul>
+    <li>Asynchronous FastAPI API with health, prediction, drift and Prometheus metrics routes, containerised with Docker. It served as a demonstration, not as a service in real conditions.</li>
+    <li>Drift monitoring with PSI: below 0.10 all is well, above 0.20 retraining is needed.</li>
+    <li>Data: about 20,000 samples per tabular format and over a million QR-code images.</li>
+  </ul>
+</section>
+
+<section class="sec"><h2>My role</h2><p>There were two of us. I did most of the experimental work and the writing; the choice of dataset was made together. The dissertation is 65 pages long.</p></section>
+<section class="sec" id="liens"><h2>Explore the project</h2>
+  <div class="links"><a href="https://github.com/Karim-DataScience/MVT-Phishing-IA">Notebooks, API and models</a></div>
+  <p style="margin-top:18px;color:var(--mute);font-size:.95rem">Stack: Python, LightGBM, scikit-learn, DistilBERT, MobileBERT, EfficientNet-B0, SHAP, FastAPI, Docker, Prometheus. Data: CIC Trap4Phish 2025 (Canadian Institute for Cybersecurity).</p>
+</section>
+</main>
+<footer><div class="wrap"><a href="../index.html">← Back to the portfolio</a><a href="https://www.linkedin.com/in/karim-m-data">LinkedIn</a><a href="https://github.com/Karim-DataScience">GitHub</a></div></footer>
+
+<script>
+(function(){
+  function prog(el){var r=el.getBoundingClientRect(),s=el.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/s))}
+  var s1=document.getElementById('s1'),s2=document.getElementById('s2');
+  var m1=document.getElementById('m1'),m2=document.getElementById('m2'),mv1=document.getElementById('mv1'),mv2=document.getElementById('mv2');
+  var nd=document.getElementById('nd'),dec=document.getElementById('dec'),sc=document.getElementById('sc');
+  function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+  function draw(){
+    var p=prog(s1),a=Math.min(1,p*2.2),b=Math.min(1,Math.max(0,(p-.3)*2));
+    m2.style.height=(b*100)+'%';mv2.textContent=fmt(b*5261)+' chars';
+    m1.style.height=(a*467/5261*100)+'%';mv1.textContent=fmt(a*467)+' chars';
+    var q=prog(s2),v=Math.min(1,q*1.15);
+    nd.style.left=(v*100)+'%';
+    sc.textContent='Score: '+v.toFixed(2);
+    dec.textContent=v>.8?'Block':(v>.5?'Review':'Allow');
+  }
+  var tk=false;
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;draw()})}},{passive:true});
+  addEventListener('resize',draw);draw();
+})();
+</script>
+</body>
+</html>

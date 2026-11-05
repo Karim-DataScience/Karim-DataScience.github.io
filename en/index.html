@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karim Merkache – Data Engineering & AI | 12-month work-study placement</title>
+<meta name="description" content="M2 student in AI & Big Data (ESIEE-IT). Data pipelines, machine learning and APIs. Looking for a 12-month work-study placement in the Paris region.">
+<meta property="og:title" content="Karim Merkache – Data Engineering & IA">
+<meta property="og:description" content="Je transforme des données brutes en réponses fiables. Alternance 12 mois, disponible dès maintenant.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B3BFF'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23fff'/%3E%3Crect x='18' y='18' width='6' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0F2; --ink:#101820; --mute:#55616B; --line:#CBD2D8;
+  --cobalt:#2B3BFF; --amber:#FFB000; --card:#F7F9FA;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --text:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--text)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px)}
+nav b{font:800 1.05rem var(--display)}
+nav div{display:flex;gap:22px;font:500 .95rem var(--display)}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Scène pipeline : la page défile, les points se transforment */
+.story{height:480vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+.hero{position:absolute;left:0;right:0;top:0;padding:110px 24px 0;transition:opacity .3s}
+.hero h1{font-size:clamp(2.4rem,6.4vw,5.2rem);font-weight:800;max-width:15ch}
+.hero p{max-width:34em;margin-top:18px;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:12px 20px;font:600 1rem var(--display);text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:0 24px 44px}
+.cap h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:800}
+.cap p{max-width:36em;margin-top:8px;color:var(--ink);background:color-mix(in srgb,var(--paper) 80%,transparent)}
+.steps{display:flex;gap:8px;margin-bottom:14px}
+.steps i{width:44px;height:5px;background:var(--line);transition:background .3s}
+.steps i.on{background:var(--cobalt)}
+
+section.blk{padding:96px 0 24px}
+section.blk>.wrap>h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:10px}
+.lead{color:var(--mute);max-width:38em;margin-bottom:40px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;padding:44px 0;border-top:2px solid var(--ink)}
+.proj .big{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.03em;color:var(--cobalt)}
+.proj .big small{display:block;margin-top:10px;font:500 1rem/1.4 var(--text);letter-spacing:0;color:var(--mute)}
+.proj h3{font-size:1.7rem;margin-bottom:8px}
+.proj ul{padding-left:1.1em;margin:12px 0}
+.proj li{margin:4px 0}
+.links{display:flex;gap:18px;flex-wrap:wrap;font:600 1rem var(--display)}
+.links a{text-underline-offset:4px;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+.note{font-size:.95rem;color:var(--mute)}
+.rows{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row b{font:600 1rem var(--display)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.mini div{background:var(--card);padding:18px;border-left:4px solid var(--amber)}
+.mini b{font:800 1.1rem var(--display)}
+footer{margin-top:96px;background:var(--ink);color:var(--paper);padding:64px 0}
+footer h2{font-size:clamp(2rem,5vw,3.4rem);max-width:16ch}
+footer .links{margin-top:24px}
+footer a{text-decoration-color:var(--amber)}
+@media(max-width:760px){.proj{grid-template-columns:1fr;gap:16px}.row{grid-template-columns:1fr;gap:4px}nav div{gap:14px}.story{height:420vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/*km-dark*/.tgl{font:600 .9rem var(--display);background:none;border:2px solid var(--ink);color:var(--ink);padding:6px 10px;cursor:pointer;margin-left:16px}
+.gauge .z1,.gauge .z2{color:#101820}
+table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}.tw{overflow-x:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
+:root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
+</style>
+<script src="../site.js"></script></head>
+<body>
+<nav aria-label="Main navigation"><b>Karim Merkache</b><div><a href="#projets">Projects</a><a href="parcours.html">Background</a><a href="a-propos.html">About</a><a href="publications.html">Publications</a><a href="../blog.html">Blog (FR)</a><a href="#contact">Contact</a></div></nav>
+
+<main>
+<div class="story" id="story">
+  <div class="stage">
+    <canvas id="cv" role="img" aria-label="Scattered dots group together, line up in a table, then form a stream, like a data pipeline."></canvas>
+    <header class="hero" id="hero">
+      <h1>I turn raw data into reliable answers.</h1>
+      <p>M2 student in AI & Big Data at ESIEE-IT. I am looking for a 12-month work-study placement (alternance) in Data Engineering, Data Science or AI, in the Paris region, available now.</p>
+      <div class="cta"><a class="btn main" href="#projets">See my projects</a><a class="btn" href="../cv-karim-merkache.pdf">Download my CV</a></div>
+    </header>
+    <div class="cap" aria-live="polite">
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <h2 id="cT">Collect</h2>
+      <p id="cP"></p>
+    </div>
+  </div>
+</div>
+
+<section class="blk" id="projets"><div class="wrap">
+  <h2>Four case studies, from data to results</h2>
+  <p class="lead">Each project shows one part of the chain: what I collected, how I checked it, what I measured.</p>
+
+  <article class="proj">
+    <div class="big">3.47M<small>player transfers matched with 858,000 players, across 96 years of World Cups</small></div>
+    <div>
+      <h3>The Passport & the Ball</h3>
+      <p>Is dual nationality in football a recent phenomenon? I harmonised heterogeneous sources, rebuilt an Elo rating over 1,068 matches (0.71 correlation with the FIFA ranking) and simulated 20,000 tournaments under three eligibility rules.</p>
+      <ul><li>A Kaggle dataset billed as “authentic” contradicted by 6 sources: the final was wrong.</li><li>A SQL explorer that runs in the browser (DuckDB-WASM), with no backend.</li></ul>
+      <p class="links"><a href="projets/passeport-ballon.html">Read the case study</a><a href="https://karim-datascience.github.io/le-passport-et-le-ballon/">See the site</a><a href="https://github.com/Karim-DataScience/le-passport-et-le-ballon">Code</a></p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="big">0.988<small>AUC on malicious HTML pages, at 1.26 ms per prediction</small></div>
+    <div>
+      <h3>Multi-format phishing detection</h3>
+      <p>Technology watch dissertation written as a pair at ESIEE-IT. A detection pipeline on the CIC Trap4Phish 2025 dataset (HTML, PDF, Word, Excel, QR codes), iterated over ten versions, from a data-leakage audit to a containerised demo API.</p>
+      <ul><li>Calibrated LightGBM (F1 0.9475) compared with DistilBERT and MobileBERT.</li><li>Perfect scores on Word and Excel are flagged as a format bias, not a feat.</li></ul>
+      <p class="links"><a href="projets/phishing-detection.html">Read the case study</a><a href="https://github.com/Karim-DataScience/MVT-Phishing-IA">Code</a></p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="big">250 GB<small>of Vélib JSON.gz snapshots, processed incrementally</small></div>
+    <div>
+      <h3>JeVelibererLaData</h3>
+      <p>Python ETL with crash recovery, PostgreSQL dimensional model, FastAPI API and an analytical view that rebuilds trips by comparing each bike’s position from one snapshot to the next.</p>
+      <p class="links"><a href="projets/velib.html">Read the case study</a><a href="https://github.com/Karim-DataScience/JeVelibererLaData">Code</a></p>
+    </div>
+  </article>
+
+  <article class="proj">
+    <div class="big">49.4%<small>of energy can be saved by choosing the most frugal AI model at equivalent quality</small></div>
+    <div>
+      <h3>AIBalance – ADEME hackathon 2026</h3>
+      <p>An engine that recommends, for each prompt, the most frugal model among 109, with no significant loss of quality. Analysis of 495,534 conversations and 164,212 votes, with a carbon estimate per provider. Team project of four people, completed in one week.</p>
+      <p class="links"><a href="projets/aibalance.html">Read the case study</a><a href="https://aibalance.netlify.app/">See the site</a></p>
+    </div>
+  </article>
+
+  <p class="lead" style="margin:28px 0 14px">Further products I built (private repositories). <a href="projets/autres.html">See all other projects</a></p>
+  <div class="mini">
+    <div><b>Pix-Voeux</b><br>Personal prototype of a wedding invitation site: Supabase, Netlify (not launched).</div>
+    <div><b>Fresque du Futur</b><br>Real-time collaborative workshop facilitation (university project): React, TypeScript, Supabase.</div>
+    <div><b>Miraq Generator</b><br>Automated video pipeline with Remotion, WhisperX and FFmpeg.</div>
+  </div>
+</div></section>
+
+<section class="blk" id="parcours"><div class="wrap">
+  <h2>Background</h2>
+  <p class="lead">An unusual path: preparatory classes, bridge year, BUT, then a Bac+5 in work-study. <a href="parcours.html">See schools, subjects and internships in detail</a>.</p>
+  <div class="rows">
+    <div class="row"><b>2025 – 2027</b><span>E3IN, AI and Big Data track, ESIEE-IT (Bac+5)</span></div>
+    <div class="row"><b>Jul. – Sept. 2026</b><span>Data & AI internship, Makers Initiatives: migration from Google Sheets to PostgreSQL/Supabase, FastAPI API, mentor/mentee matching engine.</span></div>
+    <div class="row"><b>2023 – 2024</b><span>BUT Data Science, 3<sup>rd</sup> year, IUT de Villetaneuse. Data Scientist internship at OneTech Engineering France: document pipeline with AWS Textract.</span></div>
+    <div class="row"><b>2022 – 2023</b><span>BUT bridge year, IUT de Villetaneuse. Full-stack internship at FoodEatUp.</span></div>
+    <div class="row"><b>2020 – 2022</b><span>Preparatory classes (MPSI then MP), lycée Saint-Exupéry (Mantes-la-Jolie).</span></div>
+    <div class="row"><b>2024</b><span>1<sup>st</sup> place out of 6 teams in an academic Kaggle challenge (retweet prediction).</span></div>
+  </div>
+</div></section>
+</main>
+
+<section class="blk" id="competences"><div class="wrap"><h2>Skills</h2><p class="lead">Grouped by use, with what I have actually practised.</p>
+<div class="mini">
+<div><b>Data</b><br>Python, pandas, Polars, SQL, PostgreSQL, ETL, DuckDB, Parquet. Spark and Hadoop covered in coursework.</div>
+<div><b>Machine Learning and AI</b><br>scikit-learn, LightGBM, NLP, embeddings, LLMs, DistilBERT, Elo ratings and Monte Carlo simulation.</div>
+<div><b>Services and deployment</b><br>FastAPI, Supabase, Netlify, GitHub Pages. Docker and Prometheus used in a demo API.</div>
+<div><b>Visualisation</b><br>Plotly, Power BI, Tableau, DuckDB-WASM.</div>
+<div><b>Web</b><br>HTML, JavaScript, React, TypeScript, Laravel (PHP).</div>
+</div></div></section>
+<footer id="contact"><div class="wrap">
+  <h2>A work-study placement in Data or AI to fill?</h2>
+  <p style="margin-top:14px;max-width:34em">12 months, Paris region or remote, school/company rhythm in blocks of 4 to 7 weeks. I am available now.</p>
+  <p class="links"><a href="mailto:karim.merkache@outlook.fr">karim.merkache@outlook.fr</a><a href="https://www.linkedin.com/in/karim-m-data">LinkedIn</a><a href="https://github.com/Karim-DataScience">GitHub</a></p>
+<form id="cf" style="margin-top:34px;max-width:34em;display:grid;gap:10px">
+<label>Your name<input id="cn" required style="width:100%;padding:10px;font:inherit"></label>
+<label>Message<textarea id="cm" rows="4" required style="width:100%;padding:10px;font:inherit"></textarea></label>
+<button class="btn" type="submit" style="cursor:pointer;background:var(--paper);color:var(--ink)">Open my email app</button>
+</form>
+<script>document.getElementById('cf').onsubmit=function(e){e.preventDefault();location.href='mailto:karim.merkache@outlook.fr?subject='+encodeURIComponent('Contact from the portfolio – '+cn.value)+'&body='+encodeURIComponent(cm.value)}</script></div></footer>
+
+<script>
+(function(){
+  var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),story=document.getElementById('story');
+  var hero=document.getElementById('hero'),cT=document.getElementById('cT'),cP=document.getElementById('cP');
+  var bars=document.querySelectorAll('.steps i');
+  var CAP=[
+    ['Collect','250 GB of Vélib snapshots, 3.47 million transfers, thousands of HTML pages. At the start, everything is a mess.'],
+    ['Clean','I check, harmonise, correct: a None that was really a NaN, a wrong Wikidata property, a dataset contradicted by six sources.'],
+    ['Store','PostgreSQL, Parquet, DuckDB: a clear schema, loads that resume after a crash.'],
+    ['Expose','A FastAPI API, calibrated models, a SQL explorer in the browser: the data finally answers.']
+  ];
+  var N=150,pts=[],W,H,dpr;
+  for(var i=0;i<N;i++)pts.push({i:i,k:i%3,a:Math.random(),b:Math.random(),c:Math.random()});
+  var COL=[[43,59,255],[255,176,0],[16,24,32]],GRAY=[140,152,162];
+  function resize(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function pos(s,p){
+    if(s===0)return [p.a*W,H*.38+p.b*H*.62];
+    if(s===1){var cx=W*(.22+.28*p.k);return [cx+(p.a-.5)*W*.17,H*.55+(p.b-.5)*H*.3]}
+    if(s===2){var cols=15,r=Math.floor(p.i/cols);return [W*.12+(p.i%cols)/(cols-1)*W*.76,H*.42+r/9*H*.3]}
+    return [W*.08+p.i/(N-1)*W*.84,H*.58+Math.sin(p.i*.28)*H*.05]
+  }
+  function ease(t){return t*t*(3-2*t)}
+  function draw(){
+    var r=story.getBoundingClientRect(),span=story.offsetHeight-innerHeight;
+    var pr=Math.min(1,Math.max(0,-r.top/span)),f=pr*3,s=Math.min(2,Math.floor(f)),t=ease(f-s);
+    if(pr>=1){s=2;t=1}
+    var mix=Math.min(1,f);
+    ctx.clearRect(0,0,W,H);
+    var sz=Math.max(5,Math.min(9,W/110));
+    for(var n=0;n<N;n++){
+      var p=pts[n],A=pos(s,p),B=pos(s+1,p),x=A[0]+(B[0]-A[0])*t,y=A[1]+(B[1]-A[1])*t;
+      var c=(window.__dark&&__dark()?(p.k===2?[232,237,241]:p.k===0?[124,137,255]:COL[p.k]):COL[p.k]),col=[0,1,2].map(function(j){return Math.round(GRAY[j]+(c[j]-GRAY[j])*ease(mix))});
+      ctx.fillStyle='rgb('+col.join(',')+')';
+      var rot=(1-Math.min(1,f))*(p.c-.5)*1.4;
+      ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillRect(-sz/2,-sz/2,sz,sz);ctx.restore();
+    }
+    var idx=Math.min(3,Math.round(f));
+    cT.textContent=CAP[idx][0];cP.textContent=CAP[idx][1];
+    bars.forEach(function(b,j){b.classList.toggle('on',j<=idx)});
+    hero.style.opacity=Math.max(0,1-pr*6);
+    hero.style.pointerEvents=pr>.12?'none':'auto';
+  }
+  var tick=false;
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;draw()})}},{passive:true});
+  addEventListener('resize',resize);addEventListener('themechange',draw);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+  resize();
+})();
+</script>
+</body>
+</html>
