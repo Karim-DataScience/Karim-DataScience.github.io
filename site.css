@@ -100,3 +100,13 @@ nav a.tgl{border:2px solid var(--ink);color:var(--ink)}
 .cr-anim .cr-scene{height:520vh}
 .cr-anim .cr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .cr-anim .cr-roll{position:absolute;left:0;right:0;top:0;padding-top:0;will-change:transform}
+
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;margin-top:18px}
+.gal figure{margin:0}
+.gal img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);cursor:zoom-in}
+.gal figcaption{margin-top:8px;font-size:.95rem;color:var(--mute);line-height:1.45}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:22px;border:3px solid var(--cobalt);display:block}
+dialog#lb{border:0;padding:0;max-width:96vw;max-height:94vh;background:transparent}
+dialog#lb::backdrop{background:rgba(5,10,15,.82)}
+dialog#lb img{max-width:96vw;max-height:88vh;display:block;background:#fff}
+dialog#lb button{margin-top:8px;font:600 .9rem var(--display);padding:6px 12px;cursor:pointer}

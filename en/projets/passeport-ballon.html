@@ -84,9 +84,9 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
 <div class="scene short" id="s2"><div class="stick">
   <h2>Does changing the eligibility criterion balance the tournament?</h2>
   <p class="c">I simulated 20,000 tournaments under three scenarios: actual squads, birthplace rule (jus soli), descent rule (jus sanguinis). The title probability of the big favourite, the Netherlands, drops markedly, without the tournament becoming level.</p>
-  <div class="bars" role="img" aria-label="Netherlands title probability: 19.0% with actual squads, 10.4% with a different eligibility criterion">
+  <div class="bars" role="img" aria-label="Netherlands title probability: 19.0% with actual squads, 10.4% with jus sanguinis">
     <div class="bar" id="b1"><b id="v1">0 %</b><i>Actual squads</i></div>
-    <div class="bar b2" id="b2"><b id="v2">0 %</b><i>Modified eligibility criterion</i></div>
+    <div class="bar b2" id="b2"><b id="v2">0 %</b><i>Jus sanguinis</i></div>
   </div>
   <div class="sp"></div>
 </div></div>
@@ -117,6 +117,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   </ul>
 </section>
 
+<section class="sec"><h2>Notebook figures</h2><p>A few charts produced by the notebook, as they are. Click an image to enlarge.</p><div class="gal"><figure><img src="../../assets/figures/football-10.png" alt="Elo curves of five nations from 1930 to 2026" loading="lazy"><figcaption>Elo rating of the big nations (Brazil, France, Germany, Argentina, Netherlands), 1930–2026.</figcaption></figure><figure><img src="../../assets/figures/football-11.png" alt="Scatter plot of home-made Elo against FIFA ranking" loading="lazy"><figcaption>Cross-validation: my Elo compared with the official FIFA ranking (r = 0.71).</figcaption></figure><figure><img src="../../assets/figures/football-16.png" alt="Bar chart of title chances by scenario" loading="lazy"><figcaption>Title chances of the 12 favourites under each eligibility rule (20,000 simulations): the Netherlands drop from about 19% to about 11% with jus soli and 10.4% with jus sanguinis.</figcaption></figure><figure><img src="../../assets/figures/football-17.png" alt="Elo standard deviation by scenario" loading="lazy"><figcaption>Elo dispersion: 91.3 with actual squads, 82.2 with jus soli, 76.8 with jus sanguinis. Jus sanguinis reduces the imbalance most, without removing it.</figcaption></figure></div></section>
 <section class="sec" id="liens"><h2>Explore the project</h2>
   <p>The data-journalism site contains a SQL explorer (DuckDB-WASM) that queries a file of 94 countries × 23 editions directly in your browser, with no server.</p>
   <div class="links"><a href="../../projets/explorateur.html">Built-in SQL explorer (in French)</a><a href="https://karim-datascience.github.io/le-passport-et-le-ballon/">Full site</a><a href="https://github.com/Karim-DataScience/le-passport-et-le-ballon">Notebook and code</a></div>

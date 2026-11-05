@@ -6,12 +6,14 @@ Site statique pour GitHub Pages. Mode clair/sombre, FR/EN, polices auto-héberg�
 index.html, a-propos.html, parcours.html, publications.html, blog.html   Pages principales (FR)
 credits.html, mentions-legales.html                                        Générique (sources) et mentions légales
 404.html                                                                   Page « Valeur manquante » interactive
-projets/        Études de cas, autres projets, explorateur SQL
+projets/        5 études de cas (dont Mujam-OCR), autres projets, explorateur SQL
 blog/           9 articles
 en/             Version anglaise (mêmes noms de fichiers)
 fonts/          Bricolage Grotesque et Lora (licence OFL), auto-hébergées
 og/             Images d'aperçu pour le partage (LinkedIn, etc.)
-assets/logos/   Dépose ici les logos (voir LISEZMOI.txt)
+assets/         avatar.jpg, figures/ (graphiques des notebooks), logos/ (à fournir, voir LISEZMOI.txt)
+outils/         export_notebook.py : extrait les figures et exporte un notebook en HTML sans code
+travaux/        (optionnel) notebooks exportés en HTML, hébergés dans ce même dépôt
 site.js, site.css
 robots.txt      Interdit tous les robots
 cv-karim-merkache.pdf   À ajouter (le bouton se masque tant qu'il est absent)

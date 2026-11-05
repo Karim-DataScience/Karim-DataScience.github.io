@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mujam-OCR – Case study | Karim Merkache</title>
+<meta name="description" content="Hybrid OCR and vision-model pipeline extracting scanned Arabic and French first-name dictionaries.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B3BFF'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23fff'/%3E%3Crect x='18' y='18' width='6' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
+
+
+
+<style>
+:root{--paper:#EDF0F2;--ink:#101820;--mute:#55616B;--line:#CBD2D8;--cobalt:#2B3BFF;--amber:#FFB000;--card:#F7F9FA;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 1.125rem/1.65 var(--text)}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--amber);text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;padding:16px 24px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);font:600 .95rem var(--display);display:flex;justify-content:space-between}
+nav a{text-decoration:none}
+.top{padding:140px 0 60px}
+.top h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;max-width:13ch}
+.top p{margin-top:20px;max-width:34em;color:var(--mute)}
+.facts{display:flex;flex-wrap:wrap;gap:28px;margin-top:32px}
+.facts b{display:block;font:800 2.2rem/1 var(--display);color:var(--cobalt)}
+.facts span{font-size:.95rem;color:var(--mute)}
+.scene{height:360vh;position:relative}
+.scene.short{height:300vh}
+.stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 24px 30px;max-width:1080px;margin:0 auto}
+.stick h2{font-size:clamp(1.8rem,4.4vw,3.2rem);font-weight:800;max-width:20ch}
+.stick p.c{margin-top:10px;max-width:36em;color:var(--mute);min-height:5.2em}
+.big{font:800 clamp(3rem,10vw,7rem)/1 var(--display);letter-spacing:-.03em;color:var(--cobalt);margin:18px 0 6px}
+.axis{position:relative;height:84px;margin-top:10px;border-bottom:3px solid var(--ink)}
+.tick{position:absolute;bottom:0;width:12px;height:12px;margin-left:-6px;background:var(--line);transition:background .15s,height .15s}
+.tick.on{background:var(--cobalt);height:30px}
+.tick.now{background:var(--amber);height:62px}
+.lab{position:absolute;bottom:-28px;font:600 .8rem var(--display);color:var(--mute);transform:translateX(-50%)}
+.bars{display:flex;align-items:flex-end;gap:48px;height:42vh;margin-top:22px;border-bottom:3px solid var(--ink)}
+.bar{flex:1;max-width:230px;background:var(--cobalt);height:0;position:relative}
+.bar.b2{background:var(--amber)}
+.bar b{position:absolute;top:-2.6rem;left:0;font:800 2.3rem var(--display)}
+.bar i{position:absolute;bottom:-2.4rem;left:0;font:500 .95rem/1.2 var(--display);font-style:normal;white-space:nowrap;color:var(--mute)}
+.bars+.sp{height:46px}
+.sec{padding:80px 0 0}
+.sec h2{font-size:clamp(1.7rem,4vw,2.6rem);margin-bottom:12px}
+.sec ul{padding-left:1.1em}.sec li{margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.two div{background:var(--card);padding:20px;border-left:4px solid var(--amber)}
+.two b{font:800 1.9rem/1 var(--display);color:var(--cobalt);display:block;margin-bottom:6px}
+.links{display:flex;gap:20px;flex-wrap:wrap;font:600 1.05rem var(--display);margin-top:20px}
+footer{margin-top:90px;background:var(--ink);color:var(--paper);padding:48px 0;font:500 1rem var(--display)}
+footer a{margin-right:20px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.bars{gap:20px}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--card);padding:20px;border-left:4px solid var(--amber)}
+.card h3{font:800 1.25rem/1.2 var(--display);margin-bottom:6px}
+.card p{font-size:1rem;color:var(--ink)}
+.card .st{display:block;margin-top:8px;font-size:.92rem;color:var(--mute)}
+.when{font:600 .95rem var(--display);color:var(--cobalt)}
+.steps2{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.steps2 span{padding:8px 12px;border:2px solid var(--line);font:600 .95rem var(--display);transition:all .2s}
+.steps2 span.on{border-color:var(--cobalt);background:var(--cobalt);color:#fff}
+.rail{position:relative;height:90px;margin-top:30px}
+.rail:before{content:"";position:absolute;left:6%;right:6%;top:44px;height:4px;background:var(--ink)}
+.stn{position:absolute;top:30px;width:32px;height:32px;margin-left:-16px;background:var(--paper);border:4px solid var(--ink)}
+.stn em{position:absolute;top:42px;left:50%;transform:translateX(-50%);font:600 .9rem var(--display);font-style:normal;white-space:nowrap}
+.bike{position:absolute;top:34px;width:24px;height:24px;margin-left:-12px;background:var(--cobalt);border-radius:50%}
+.res{margin-top:44px;padding:14px;border-left:4px solid var(--cobalt);background:var(--card);font:600 1.05rem var(--display);opacity:0;transition:opacity .3s}
+/*km-dark*/.tgl{font:600 .9rem var(--display);background:none;border:2px solid var(--ink);color:var(--ink);padding:6px 10px;cursor:pointer;margin-left:16px}
+.gauge .z1,.gauge .z2{color:#101820}
+table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font:600 .95rem var(--display);border-bottom:2px solid var(--ink)}.tw{overflow-x:auto}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
+:root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
+</style>
+<script src="../../site.js"></script><link rel="stylesheet" href="../../site.css"><link rel="canonical" href="https://karim-datascience.github.io/en/projets/mujam-ocr.html"><link rel="alternate" hreflang="fr" href="https://karim-datascience.github.io/projets/mujam-ocr.html"><link rel="alternate" hreflang="en" href="https://karim-datascience.github.io/en/projets/mujam-ocr.html"><link rel="alternate" hreflang="x-default" href="https://karim-datascience.github.io/projets/mujam-ocr.html"><meta property="og:title" content="Mujam-OCR – Case study | Karim Merkache"><meta property="og:type" content="website"><meta property="og:description" content="Hybrid OCR and vision-model pipeline extracting scanned Arabic and French first-name dictionaries."><meta property="og:image" content="https://karim-datascience.github.io/og/mujam-en.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mujam-OCR – Case study | Karim Merkache"><meta property="og:url" content="https://karim-datascience.github.io/en/projets/mujam-ocr.html"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Karim Merkache"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://karim-datascience.github.io/og/mujam-en.png"></head>
+<body>
+<nav><a href="../index.html">← Karim Merkache</a><span style="display:flex;gap:20px"><a href="../index.html#projets">Projects</a><a href="../parcours.html">Background</a></span></nav>
+<header class="top"><div class="wrap"><h1>Reading a scanned book, in Arabic and French</h1><p>Mujam-OCR: a hybrid pipeline that turns scanned first-name dictionaries into tables. Image processing splits the layout, a local vision model reads only small zones, and checkers verify the result.</p><div class="facts"><div><b>3,201</b><span>rows extracted</span></div><div><b>1,684</b><span>entries</span></div><div><b>237</b><span>tests</span></div><div><b>23</b><span>dated versions</span></div></div></div></header>
+<div class="scene short"><div class="stick"><h2>23 versions in five weeks</h2><p class="c">The repository is the log of an engine that changed technology three times: classic OCR, a vision model on the whole page, then hybrid reading. Each version is a dated commit with its own note.</p><div class="kmval"></div><div class="kmchart" data-type="line" data-labels='["v1", "v2", "v3", "v4.1", "v4.2", "v4.2.1", "v4.3.0", "v4.3.1", "v4.3.2", "v4.3.3", "v4.3.4", "v4.4.0", "v4.4.1", "v4.5.0", "v4.5.1", "v4.5.2", "v4.5.3", "v4.5.4", "v5.0", "v5.1", "v5.2", "v5.3", "v5.4"]' data-values='[822, 1306, 1307, 3671, 4549, 4563, 4779, 4963, 5340, 5351, 5363, 5800, 5831, 6047, 6066, 6086, 6118, 6133, 6325, 6402, 6888, 7121, 7361]' data-min="0" data-max="8000" data-unit=" lines of code" data-dec="0" data-title="Lines of code per version" data-notes='["v1 · 3-pass OCR (Tesseract and EasyOCR): imperfect Arabic", "v2 · multi-core and GPU OCR: judged imprecise", "v3 · first vision model on the whole page", "v4.1 · streaming, logs, terminal UI, resume", "v4.2 · hybrid reading: layout without AI", "v4.2.1 · first real run: fallback fixes", "v4.3.0 · Arabic checker using the transliteration", "v4.3.1 · full audit and targeted re-reading of Arabic", "v4.3.2 · automatic model comparer", "v4.3.3 · gemma: 22 of 22 exact Arabic readings, against 10 of 22", "v4.3.4 · full run: 4.0% inconsistency against 25.8%", "v4.4.0 · manual review and re-reading of headwords", "v4.4.1 · 87 Arabic readings fixed by hand", "v4.5.0 · French checker", "v4.5.1 · suspect words: 18.0% → 8.8%", "v4.5.2 · second re-reading pass", "v4.5.3 · entries lost by the layout step discovered", "v4.5.4 · pages completed: 3,201 rows, 1,684 entries", "v5.0 · document profiles", "v5.1 · the UI applies the profiles", "v5.2 · Arabic reading benchmark", "v5.3 · full benchmark: gemma-4-26b, 100% recall", "v5.4 · automatic install and test of chosen tools"]'></div><p class="c kmnote"></p></div></div>
+<div class="scene short"><div class="stick"><h2>Who reads Arabic best?</h2><p class="c">On 64 Arabic zones from five pages, the character error rate depends first on preprocessing. The vision model is rarely wrong when it answers (0.6% over 41 answers) but stays silent about one time in three (23 empty answers out of 64).</p><div class="kmchart" data-type="bars" data-labels='["Tesseract (preprocessed)", "Tesseract best", "Tesseract raw", "EasyOCR", "gemma-4-12b (empty answers included)"]' data-values='[6.1, 8.9, 17.8, 37.1, 36.3]' data-max="40" data-unit="%" data-dec="1" data-title="Character error rate by reader" style="margin-top:14px"></div><p class="c kmnote"></p></div></div>
+<main class="wrap"><section class="sec"><h2>The problem</h2><p>Scanned first-name books with no text layer, vowelled calligraphic Arabic and stacked spellings of the same name. Goal: one row per name, with the Arabic, the gender, the definition and the related spellings, as CSV, Excel or JSON.</p></section><section class="sec"><h2>Three generations of the engine</h2><ul><li>Classic OCR (Tesseract and EasyOCR): local and free, but calligraphic Arabic is poorly read.</li><li>Vision model on the whole page: big gains in structure, but slow (about 8 tokens per second) and prone to generation loops.</li><li>Hybrid reading: the page is split without AI (286 pages, 0 failures, about 0.65 s per page), then the model reads only small zones.</li></ul></section><section class="sec"><h2>Results on the reference book</h2><ul><li>3,201 rows, 1,684 entries, 75 of them flagged for review.</li><li>Arabic inconsistent with the transliteration: 4.0% with gemma-4-12b, against 25.8% with bonsai-27b.</li><li>Whole-page reading: gemma-4-26b reaches 100% recall and a 0.5% character error rate on the zones it finds.</li></ul></section><section class="sec"><h2>Mistakes that cost time</h2><ul><li>A generation loop (page 98): 86 “entries” for 7 expected. Loop detection and deduplication added.</li><li>Title pages mistaken for lost entries: the audit wrongly concluded so. Lesson: check the image before concluding.</li><li>About twenty entries lost without warning, because a 95-pixel threshold was below the Arabic height (97). A count check should have existed earlier.</li></ul></section><section class="sec"><h2>Limits</h2><ul><li>The benchmark ground truth (64 zones) was written with the help of an AI assistant, from the images: it needs to be reviewed.</li><li>Several tools were not tested (PaddleOCR, Qwen3-VL, olmOCR 2…), and the speeds come from a single machine.</li></ul></section><section class="sec" id="liens"><h2>Explore the project</h2><div class="links"><a href="https://github.com/Karim-DataScience/Mujam-OCR">Code, versions and log</a></div><p style="margin-top:18px;color:var(--mute);font-size:.95rem">Stack: Python, OpenCV, Tesseract, EasyOCR, PyMuPDF, LM Studio (local model), Textual.</p></section></main><footer><div class="wrap"><a href="../index.html">← Back to the portfolio</a><a href="https://www.linkedin.com/in/karim-m-data">LinkedIn</a><a href="https://github.com/Karim-DataScience">GitHub</a></div></footer></body></html>

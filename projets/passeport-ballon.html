@@ -84,9 +84,9 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
 <div class="scene short" id="s2"><div class="stick">
   <h2>Changer le critère d’éligibilité équilibre-t-il le tournoi ?</h2>
   <p class="c">J’ai simulé 20 000 tournois sous trois scénarios : effectifs réels, droit du sol, droit du sang. La probabilité de titre du grand favori, les Pays-Bas, recule nettement, sans que le tournoi s’égalise.</p>
-  <div class="bars" role="img" aria-label="Probabilité de titre des Pays-Bas : 19,0 % avec les effectifs réels, 10,4 % avec un autre critère d’éligibilité">
+  <div class="bars" role="img" aria-label="Probabilité de titre des Pays-Bas : 19,0 % avec les effectifs réels, 10,4 % avec le droit du sang">
     <div class="bar" id="b1"><b id="v1">0 %</b><i>Effectifs réels</i></div>
-    <div class="bar b2" id="b2"><b id="v2">0 %</b><i>Critère d’éligibilité modifié</i></div>
+    <div class="bar b2" id="b2"><b id="v2">0 %</b><i>Droit du sang</i></div>
   </div>
   <div class="sp"></div>
 </div></div>
@@ -117,6 +117,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   </ul>
 </section>
 
+<section class="sec"><h2>Les figures du notebook</h2><p>Quelques graphiques produits par le notebook, tels quels. Clique sur une image pour l’agrandir.</p><div class="gal"><figure><img src="../assets/figures/football-10.png" alt="Courbes d’Elo de cinq nations de 1930 à 2026" loading="lazy"><figcaption>Évolution de l’Elo des grandes nations (Brésil, France, Allemagne, Argentine, Pays-Bas), 1930-2026.</figcaption></figure><figure><img src="../assets/figures/football-11.png" alt="Nuage de points Elo maison contre classement FIFA" loading="lazy"><figcaption>Validation croisée : mon Elo comparé au classement FIFA officiel (r = 0,71).</figcaption></figure><figure><img src="../assets/figures/football-16.png" alt="Histogramme des chances de titre par scénario" loading="lazy"><figcaption>Chances de titre des 12 favoris selon la règle d’éligibilité (20 000 simulations) : les Pays-Bas passent d’environ 19 % à environ 11 % avec le droit du sol et 10,4 % avec le droit du sang.</figcaption></figure><figure><img src="../assets/figures/football-17.png" alt="Écart-type de l’Elo par scénario" loading="lazy"><figcaption>Dispersion de l’Elo : 91,3 avec les effectifs réels, 82,2 avec le droit du sol, 76,8 avec le droit du sang. Le droit du sang réduit le plus le déséquilibre, sans l’annuler.</figcaption></figure></div></section>
 <section class="sec" id="liens"><h2>Explorer le projet</h2>
   <p>Le site de data-journalisme contient un explorateur SQL (DuckDB-WASM) qui interroge un fichier de 94 pays × 23 éditions directement dans ton navigateur, sans serveur.</p>
   <div class="links"><a href="explorateur.html">Explorateur SQL intégré</a><a href="https://karim-datascience.github.io/le-passport-et-le-ballon/">Site complet</a><a href="https://github.com/Karim-DataScience/le-passport-et-le-ballon">Notebook et code</a></div>
