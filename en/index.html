@@ -79,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
 :root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
 </style>
-<script src="../site.js"></script></head>
+<script src="../site.js"></script><link rel="stylesheet" href="../site.css"><link rel="canonical" href="https://karim-datascience.github.io/en/index.html"><link rel="alternate" hreflang="fr" href="https://karim-datascience.github.io/"><link rel="alternate" hreflang="en" href="https://karim-datascience.github.io/en/"><link rel="alternate" hreflang="x-default" href="https://karim-datascience.github.io/"></head>
 <body>
 <nav aria-label="Main navigation"><b>Karim Merkache</b><div><a href="#projets">Projects</a><a href="parcours.html">Background</a><a href="a-propos.html">About</a><a href="publications.html">Publications</a><a href="../blog.html">Blog (FR)</a><a href="#contact">Contact</a></div></nav>
 
@@ -199,7 +199,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   var COL=[[43,59,255],[255,176,0],[16,24,32]],GRAY=[140,152,162];
   function resize(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
   function pos(s,p){
-    if(s===0)return [p.a*W,H*.38+p.b*H*.62];
+    if(s===0){var T=W<700?.58:.4;return [p.a*W,H*T+p.b*H*(.96-T)]}
     if(s===1){var cx=W*(.22+.28*p.k);return [cx+(p.a-.5)*W*.17,H*.55+(p.b-.5)*H*.3]}
     if(s===2){var cols=15,r=Math.floor(p.i/cols);return [W*.12+(p.i%cols)/(cols-1)*W*.76,H*.42+r/9*H*.3]}
     return [W*.08+p.i/(N-1)*W*.84,H*.58+Math.sin(p.i*.28)*H*.05]
@@ -222,7 +222,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
     var idx=Math.min(3,Math.round(f));
     cT.textContent=CAP[idx][0];cP.textContent=CAP[idx][1];
     bars.forEach(function(b,j){b.classList.toggle('on',j<=idx)});
-    hero.style.opacity=Math.max(0,1-pr*6);
+    hero.style.opacity=Math.max(0,1-pr*6);document.querySelector('.cap').style.opacity=Math.min(1,Math.max(0,(pr-.04)*14));
     hero.style.pointerEvents=pr>.12?'none':'auto';
   }
   var tick=false;

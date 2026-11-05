@@ -7,8 +7,8 @@ index.html, a-propos.html, parcours.html, publications.html   Pages principales 
 blog.html + blog/*.html                                        Blog (9 articles, FR)
 projets/                                                       Études de cas, autres projets, explorateur SQL
 en/                                                            Version anglaise (mêmes noms de fichiers)
-site.js                                                        Mode sombre, bouton FR/EN, suivi de visites
-cv-karim-merkache.pdf                                          À ajouter
+site.js, site.css                  Mode sombre, FR/EN, responsive, effets au scroll, graphiques, suivi de visites
+cv-karim-merkache.pdf       À ajouter (le bouton « Télécharger mon CV » se masque tant que le fichier est absent)
 ```
 
 ## Mise en ligne

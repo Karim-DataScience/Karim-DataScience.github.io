@@ -71,7 +71,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
 :root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
 </style>
-<script src="../../site.js"></script></head>
+<script src="../../site.js"></script><link rel="stylesheet" href="../../site.css"><link rel="canonical" href="https://karim-datascience.github.io/en/projets/phishing-detection.html"><link rel="alternate" hreflang="fr" href="https://karim-datascience.github.io/projets/phishing-detection.html"><link rel="alternate" hreflang="en" href="https://karim-datascience.github.io/en/projets/phishing-detection.html"><link rel="alternate" hreflang="x-default" href="https://karim-datascience.github.io/projets/phishing-detection.html"><meta property="og:title" content="Multi-format phishing detection | Karim Merkache"><meta property="og:type" content="website"><meta property="og:description" content="Phishing and quishing detection pipeline (HTML, PDF, Word, Excel, QR codes): technology watch dissertation by Karim Merkache."></head>
 <body>
 <nav><a href="../index.html">← Karim Merkache</a><a href="#liens">Code</a></nav>
 <header class="top"><div class="wrap">
@@ -103,6 +103,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   <p class="c" id="sc" style="margin-top:34px;min-height:0">Score: 0.00</p>
 </div></div>
 
+<div class="scene short"><div class="stick"><h2>Ten versions: AUC rises, drops, then climbs again</h2><p class="c">On HTML, AUC goes from 0.987 to 0.9881 over the course of the work. Introducing BERT (v8) lowered it while the text was truncated; the fix brought it back to 0.9795, and consolidation then surpassed it.</p><div class="kmval" aria-live="off"></div><div class="kmchart" data-type="line" data-labels='["v1", "v3", "v8", "v9", "v10", "vFinale"]' data-values='[0.987, 0.989, 0.9754, 0.9795, 0.9875, 0.9881]' data-min="0.97" data-max="0.99" data-unit="" data-dec="4" data-tpl="{l}" data-title="HTML AUC by version" data-notes='["v1: data-leakage audit, AUC 0.987", "v3: LightGBM, SHAP and calibration, AUC 0.989", "v8: DistilBERT and MobileBERT, but truncated text: 0.9754", "v9: full text (8,000 characters) and 5 epochs: 0.9795", "v10: consolidation and label-type fix: 0.9875", "vFinale: consolidated production version: 0.9881"]'></div><p class="c kmnote"></p></div></div>
 <main class="wrap">
 <section class="sec"><h2>Results measured on the test set</h2>
   <div class="tw"><table>
