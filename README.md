@@ -1,22 +1,29 @@
 # Portfolio de Karim Merkache
 
-Site statique (HTML, CSS, JavaScript) pour GitHub Pages. Mode clair/sombre, version française et anglaise.
+Site statique pour GitHub Pages. Mode clair/sombre, FR/EN, polices auto-hébergées, aucun robot autorisé.
 
 ```
-index.html, a-propos.html, parcours.html, publications.html   Pages principales (FR)
-blog.html + blog/*.html                                        Blog (9 articles, FR)
-projets/                                                       Études de cas, autres projets, explorateur SQL
-en/                                                            Version anglaise (mêmes noms de fichiers)
-site.js, site.css                  Mode sombre, FR/EN, responsive, effets au scroll, graphiques, suivi de visites
-cv-karim-merkache.pdf       À ajouter (le bouton « Télécharger mon CV » se masque tant que le fichier est absent)
+index.html, a-propos.html, parcours.html, publications.html, blog.html   Pages principales (FR)
+credits.html, mentions-legales.html                                        Générique (sources) et mentions légales
+404.html                                                                   Page « Valeur manquante » interactive
+projets/        Études de cas, autres projets, explorateur SQL
+blog/           9 articles
+en/             Version anglaise (mêmes noms de fichiers)
+fonts/          Bricolage Grotesque et Lora (licence OFL), auto-hébergées
+og/             Images d'aperçu pour le partage (LinkedIn, etc.)
+assets/logos/   Dépose ici les logos (voir LISEZMOI.txt)
+site.js, site.css
+robots.txt      Interdit tous les robots
+cv-karim-merkache.pdf   À ajouter (le bouton se masque tant qu'il est absent)
 ```
 
 ## Mise en ligne
 1. Dépôt `Karim-DataScience.github.io`, branche `main`, tous les fichiers à la racine.
 2. Settings → Pages → Source : `main`, dossier `/ (root)`.
-3. Site : https://karim-datascience.github.io/
 
-## Statistiques de visites (GoatCounter, gratuit)
-1. Crée un compte sur goatcounter.com et choisis un code de site (ex. `karim`).
-2. Dans `site.js`, remplace `var GC='';` par `var GC='karim';` (ton code).
-3. Tu verras les pages vues, les pays, les sites d'origine, les navigateurs et les tailles d'écran.
+## Robots
+Toutes les pages portent `noindex`, et `robots.txt` interdit tout. Ce sont des demandes respectées par les robots honnêtes, pas un blocage technique. Conséquence : le site n'apparaîtra pas dans Google, et certains réseaux peuvent ne pas afficher l'aperçu du lien. Pour autoriser uniquement les aperçus de partage, ajoute au début de `robots.txt` :
+`User-agent: LinkedInBot` puis `Allow: /` (même chose pour `WhatsApp`, `Slackbot`, `Twitterbot`).
+
+## Statistiques de visites (GoatCounter)
+Dans `site.js`, remplace `var GC='';` par ton code (ex. `var GC='karim';`). Si tu l'actives, la page Mentions légales le prévoit déjà.

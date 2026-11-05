@@ -1,0 +1,3 @@
+Dépose ici les logos (PNG, ~300 px de large) avec ces noms exacts :
+esiee-it.png, iut-villetaneuse.png, lycee-saint-exupery.png, makers-initiatives.png, onetech-engineering.png, foodeatup.png
+Un logo absent est simplement ignoré. Vérifie les conditions d’usage de chaque logo (charte graphique de l’école ou de l’entreprise).

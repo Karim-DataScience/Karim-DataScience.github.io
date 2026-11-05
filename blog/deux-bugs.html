@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, noai, noimageai">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deux bugs silencieux qui gonflaient mes chiffres | Karim Merkache</title>
 <meta name="description" content="Deux bugs silencieux qui gonflaient mes chiffres. Article du blog de Karim Merkache.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232B3BFF'/%3E%3Crect x='8' y='8' width='6' height='6' fill='%23fff'/%3E%3Crect x='18' y='18' width='6' height='6' fill='%23FFB000'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+
+
+
 <style>
 :root{--paper:#EDF0F2;--ink:#101820;--mute:#55616B;--line:#CBD2D8;--cobalt:#2B3BFF;--amber:#FFB000;--card:#F7F9FA;
 --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Source Serif 4",Georgia,serif}
@@ -75,7 +75,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}}
 :root[data-theme=dark]{--paper:#0F161D;--ink:#E8EDF1;--mute:#9AA7B1;--line:#2A3641;--card:#17212A;--cobalt:#7C89FF}
 </style>
-<script src="../site.js"></script><link rel="stylesheet" href="../site.css"><link rel="canonical" href="https://karim-datascience.github.io/blog/deux-bugs.html"><meta property="og:title" content="Deux bugs silencieux qui gonflaient mes chiffres | Karim Merkache"><meta property="og:type" content="website"><meta property="og:description" content="Deux bugs silencieux qui gonflaient mes chiffres. Article du blog de Karim Merkache."></head>
+<script src="../site.js"></script><link rel="stylesheet" href="../site.css"><link rel="canonical" href="https://karim-datascience.github.io/blog/deux-bugs.html"><meta property="og:title" content="Deux bugs silencieux qui gonflaient mes chiffres | Karim Merkache"><meta property="og:type" content="website"><meta property="og:description" content="Deux bugs silencieux qui gonflaient mes chiffres. Article du blog de Karim Merkache."><meta property="og:image" content="https://karim-datascience.github.io/og/home-fr.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Aperçu : Deux bugs silencieux qui gonflaient mes chiffres | Karim Merkache"><meta property="og:url" content="https://karim-datascience.github.io/blog/deux-bugs.html"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Karim Merkache"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://karim-datascience.github.io/og/home-fr.png"></head>
 <body>
 <nav><a href="../index.html">← Karim Merkache</a><span style="display:flex;gap:20px"><a href="../blog.html">Blog</a></span></nav><header class="top"><div class="wrap"><span class="when">20 août 2026</span><h1 style="font-size:clamp(2rem,5vw,3.6rem);max-width:20ch;margin-top:8px">Deux bugs silencieux qui gonflaient mes chiffres</h1></div></header><main class="wrap" style="padding-bottom:20px"><p style="margin-top:14px">Le premier : mon code testait « if raw_nationality is None ». Mais en pandas, une valeur manquante n’est pas toujours None, c’est souvent NaN, un type différent. Le test passait à côté à chaque fois, et des joueurs « non identifiés » comptaient comme binationaux. La correction tient en une ligne (pd.isna()), mais j’ai dû relancer tout le notebook pour la propager.</p><p style="margin-top:14px">Le second : ma source de nationalités encodait la citoyenneté actuelle (Wikidata P27), pas le lieu de naissance (P19). Un joueur né en France, naturalisé algérien plus tard, était étiqueté « Algérie » depuis le départ. Pas de correction automatique cette fois : des requêtes SPARQL ciblées, et 3 483 joueurs vérifiés un par un.</p><p style="margin-top:28px"><a href="../projets/passeport-ballon.html">Voir l’étude de cas du projet</a> · <a href="../blog.html">Tous les articles</a></p></main><footer><div class="wrap"><a href="../index.html">← Retour au portfolio</a><a href="https://www.linkedin.com/in/karim-m-data">LinkedIn</a><a href="https://github.com/Karim-DataScience">GitHub</a></div></footer>
 </body>

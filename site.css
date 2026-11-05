@@ -1,3 +1,12 @@
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-400.woff) format("woff");font-weight:300 600;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(fonts/bricolage-700.woff) format("woff");font-weight:700 900;font-display:swap}
+@font-face{font-family:"Lora";src:url(fonts/lora-400.woff) format("woff");font-weight:300 500;font-display:swap}
+@font-face{font-family:"Lora";src:url(fonts/lora-700.woff) format("woff");font-weight:600 900;font-display:swap}
+:root{--text:"Lora",Georgia,"Times New Roman",serif}
+.navtools{display:flex;gap:8px;margin-left:auto;order:3;align-items:center}
+nav>:first-child{order:1}
+nav>div,nav>span{order:2}
+@media(max-width:700px){nav>.navtools{order:2}nav>div,nav>span{order:3;flex-basis:100%}nav>:first-child{white-space:nowrap}}
 /* Responsive, accessibilité et effets « cinéma » partagés */
 :root{--nav-h:64px}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + 12px)}
@@ -77,3 +86,17 @@ nav a.tgl{border:2px solid var(--ink);color:var(--ink)}
   *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+.dotline{display:block;width:100%;height:56px;margin:8px 0}
+.logo{display:block;height:42px;width:auto;max-width:180px;object-fit:contain;margin:10px 0 2px;background:#fff;padding:6px 10px;border-radius:2px}
+.flinks{margin-top:22px;font:500 .9rem var(--display)}.flinks a{margin-right:16px}
+.cr-stage{background:#0B1016;color:#E8EDF1}
+.cr-roll{max-width:640px;margin:0 auto;padding:120px 20px 80px;text-align:center}
+.cr-roll h1{font:800 clamp(2rem,6vw,3.6rem)/1.05 var(--display);margin-bottom:6px}
+.cr-roll h2{font:800 clamp(1.3rem,3.6vw,2rem) var(--display);color:#FFB000;margin:56px 0 14px}
+.cr-roll p{margin:6px 0;font-size:clamp(1rem,2.3vw,1.2rem);color:#E8EDF1}
+.cr-roll .sm{color:#9AA7B1;font-size:.95rem}
+.cr-roll a{color:#E8EDF1}
+.cr-anim .cr-scene{height:520vh}
+.cr-anim .cr-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.cr-anim .cr-roll{position:absolute;left:0;right:0;top:0;padding-top:0;will-change:transform}

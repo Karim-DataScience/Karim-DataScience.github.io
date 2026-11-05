@@ -5,7 +5,7 @@ try{st=localStorage.getItem(K)}catch(e){}
 if(st)r.setAttribute('data-theme',st);
 window.__dark=function(){var t=r.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 if(GC){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(g)}
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+r.classList.add('js');var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function clamp(x){return Math.min(1,Math.max(0,x))}
 function prog(el){var b=el.getBoundingClientRect(),s=el.offsetHeight-innerHeight;return s>0?clamp(-b.top/s):0}
 function nf(v,d){return v.toFixed(d).replace('.',en?'.':',')}
@@ -38,13 +38,14 @@ function mkBars(el){var L=JSON.parse(el.dataset.labels),V=JSON.parse(el.dataset.
 document.addEventListener('DOMContentLoaded',function(){
  var nav=document.querySelector('nav'),lp=location.pathname;
  function setNav(){if(nav)r.style.setProperty('--nav-h',nav.offsetHeight+'px')}
- if(nav){
-  if(!/blog|explorateur/.test(lp)){var a=document.createElement('a');a.className='tgl';a.style.textDecoration='none';a.textContent=en?'FR':'EN';a.setAttribute('aria-label',en?'Voir en français':'View in English');a.href=en?lp.replace('/en/','/'):lp.replace(/^\/?/,'/en/');nav.appendChild(a)}
+ if(nav){var tools=document.createElement('div');tools.className='navtools';
+  if(!/blog|explorateur/.test(lp)){var a=document.createElement('a');a.className='tgl';a.style.textDecoration='none';a.textContent=en?'FR':'EN';a.setAttribute('aria-label',en?'Voir en français':'View in English');a.href=en?lp.replace('/en/','/'):lp.replace(/^\/?/,'/en/');tools.appendChild(a)}
   var b=document.createElement('button');b.type='button';b.className='tgl';
-  var lab=function(){b.textContent=__dark()?(en?'Light mode':'Mode clair'):(en?'Dark mode':'Mode sombre')};
+  var lab=function(){b.textContent=__dark()?(en?'Light':'Clair'):(en?'Dark':'Sombre');b.setAttribute('aria-label',en?'Switch light/dark mode':'Basculer clair/sombre')};
   b.onclick=function(){var n=__dark()?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem(K,n)}catch(e){}lab();dispatchEvent(new Event('themechange'))};
-  lab();nav.appendChild(b);setNav();addEventListener('resize',setNav);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setNav)}
+  lab();tools.appendChild(b);nav.appendChild(tools);setNav();addEventListener('resize',setNav);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setNav)}
  var mn=document.querySelector('main');if(mn){mn.id='main';var sk=document.createElement('a');sk.className='skip';sk.href='#main';sk.textContent=en?'Skip to content':'Aller au contenu';document.body.insertBefore(sk,document.body.firstChild)}
+ var ft0=document.querySelector('footer .wrap');if(ft0&&!ft0.querySelector('.flinks')){var sb=document.querySelector('script[src*="site.js"]'),bs=sb?sb.getAttribute('src').replace(/site\.js.*$/,''):'',px=en?bs+'en/':bs,fl=document.createElement('p');fl.className='flinks';fl.innerHTML='<a href="'+px+'mentions-legales.html">'+(en?'Legal notice':'Mentions légales')+'</a><a href="'+px+'credits.html">'+(en?'Credits':'Crédits')+'</a>';ft0.appendChild(fl)}
  var bar=document.createElement('div');bar.id='kmbar';document.body.appendChild(bar);
  var tw=document.querySelector('.top .wrap');if(tw&&document.querySelector('.scene')){var cu=document.createElement('p');cu.className='cue';cu.textContent=en?'Scroll to explore':'Faites défiler pour explorer';tw.appendChild(cu)}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.target._cu){e.target._cu();e.target._cu=null}io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
@@ -54,7 +55,11 @@ document.addEventListener('DOMContentLoaded',function(){
  var scenes=Array.prototype.slice.call(document.querySelectorAll('.scene,.story')),charts=[];
  document.querySelectorAll('.kmchart').forEach(function(el){var u=el.dataset.type==='bars'?mkBars(el):mkLine(el);charts.push({sc:el.closest('.scene'),u:u})});
  document.querySelectorAll('a[href$="cv-karim-merkache.pdf"]').forEach(function(a){if(location.protocol.indexOf('http')===0)fetch(a.href,{method:'HEAD'}).then(function(x){if(!x.ok)a.style.display='none'}).catch(function(){})});
+ var dl=[];function mkDot(h,before){var w=document.createElement('div');w.className='wrap';var c=document.createElement('canvas');c.className='dotline';c.setAttribute('aria-hidden','true');w.appendChild(c);h.parentNode.insertBefore(w,before?h:h.nextSibling);dl.push(c)}
+ var hd=document.querySelector('header.top'),ft=document.querySelector('footer');if(hd)mkDot(hd,false);if(ft&&document.querySelector('.sec,.grid,.rows'))mkDot(ft,true);
+ function drawDot(c){var b=c.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50)return;var d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}var x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);var dis=reduce?0:clamp((b.top-innerHeight*.3)/(innerHeight*.6)),n=Math.max(12,Math.floor(w/22)),cs=getComputedStyle(r),cob=cs.getPropertyValue('--cobalt').trim()||'#2B3BFF',gr=cs.getPropertyValue('--mute').trim()||'#55616B';
+  for(var i=0;i<n;i++){var s1=Math.sin(i*12.9898)*43758.5453,rx=s1-Math.floor(s1),s2=Math.sin(i*78.233)*12543.17,ry=s2-Math.floor(s2),px=(i+.5)*w/n+(rx-.5)*30*dis,py=h/2+(ry-.5)*(h-8)*dis;x.fillStyle=i%7===3?'#FFB000':(dis>.5?gr:cob);x.fillRect(px-3,py-3,6,6)}}
  var tk=false;function frame(){tk=false;var h=document.documentElement,mx=h.scrollHeight-innerHeight;bar.style.transform='scaleX('+(mx>0?clamp(scrollY/mx):0)+')';
   scenes.forEach(function(s){var b=s.getBoundingClientRect();if(b.bottom<-200||b.top>innerHeight+200)return;s.style.setProperty('--p',prog(s).toFixed(3))});
-  charts.forEach(function(c){c.u(prog(c.sc))})}
+  charts.forEach(function(c){c.u(prog(c.sc))});dl.forEach(drawDot)}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame()})})();
