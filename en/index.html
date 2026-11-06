@@ -88,9 +88,10 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   <div class="stage">
     <canvas id="cv" role="img" aria-label="Scattered dots group together, line up in a table, then form a stream, like a data pipeline."></canvas>
     <header class="hero" id="hero">
+      <div class="badge">Available now · 12-month work-study · Paris region</div>
       <h1>I turn raw data into reliable answers.</h1>
       <p>M2 student in AI & Big Data at ESIEE-IT. I am looking for a 12-month work-study placement (alternance) in Data Engineering, Data Science or AI, in the Paris region, available now.</p>
-      <div class="cta"><a class="btn main" href="#projets">See my projects</a><a class="btn" href="../cv-karim-merkache.pdf">Download my CV</a></div>
+      <div class="cta"><a class="btn main" href="#projets">See my projects</a><a class="btn" href="../cv-karim-merkache.pdf">Download my CV</a><a class="btn" href="#contact">Contact me</a></div><div class="proof"><span><b>3.47M</b>transfers matched</span><span><b>250 GB</b>processed</span><span><b>1st</b>place out of 6 (Kaggle)</span></div>
     </header>
     <div class="cap" aria-live="polite">
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
@@ -200,7 +201,7 @@ table{width:100%;border-collapse:collapse;font-size:1rem}th,td{text-align:left;p
   var COL=[[43,59,255],[255,176,0],[16,24,32]],GRAY=[140,152,162];
   function resize(){dpr=window.devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
   function pos(s,p){
-    if(s===0){var T=W<700?.58:.4;return [p.a*W,H*T+p.b*H*(.96-T)]}
+    if(s===0){var T=Math.min(.68,Math.max(.4,(hero.offsetTop+hero.offsetHeight+30)/H));return [p.a*W,H*T+p.b*H*(.96-T)]}
     if(s===1){var cx=W*(.22+.28*p.k);return [cx+(p.a-.5)*W*.17,H*.55+(p.b-.5)*H*.3]}
     if(s===2){var cols=15,r=Math.floor(p.i/cols);return [W*.12+(p.i%cols)/(cols-1)*W*.76,H*.42+r/9*H*.3]}
     return [W*.08+p.i/(N-1)*W*.84,H*.58+Math.sin(p.i*.28)*H*.05]
