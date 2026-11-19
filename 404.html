@@ -67,7 +67,7 @@ function frame(t){x.clearRect(0,0,W,H);var cob=col('--cobalt'),mut=col('--mute')
   dot.vx*=.93;dot.vy*=.93;dot.x+=dot.vx;dot.y+=dot.vy;
   dot.x=Math.max(20,Math.min(W-20,dot.x));dot.y=Math.max(H*.3,Math.min(H-20,dot.y))}
  x.fillStyle=amb;x.fillRect(dot.x-s,dot.y-s,s*2,s*2);requestAnimationFrame(frame)}
-function catchIt(px,py){if(!done&&Math.hypot(px-dot.x,py-dot.y)<34){done=true;$('hint').textContent=T.ok;$('home').classList.add('ok')}}
+function catchIt(px,py){if(!done&&Math.hypot(px-dot.x,py-dot.y)<34){done=true;$('hint').textContent=T.ok;$('home').classList.add('ok');try{var K='km-nan',A=JSON.parse(localStorage.getItem(K)||'[]');if(A.indexOf('404')<0){A.push('404');localStorage.setItem(K,JSON.stringify(A))}}catch(e){}}}
 addEventListener('pointermove',function(e){ptr.x=e.clientX;ptr.y=e.clientY});
 addEventListener('pointerdown',function(e){ptr.x=e.clientX;ptr.y=e.clientY;catchIt(e.clientX,e.clientY)});
 addEventListener('pointerleave',function(){ptr.x=ptr.y=-999});

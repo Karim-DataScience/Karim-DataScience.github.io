@@ -12,7 +12,7 @@ en/             Version anglaise (mêmes noms de fichiers)
 fonts/          Bricolage Grotesque et Lora (licence OFL), auto-hébergées
 og/             Images d'aperçu pour le partage (LinkedIn, etc.)
 assets/         avatar.jpg, figures/ (graphiques des notebooks), logos/ (à fournir, voir LISEZMOI.txt)
-outils/         export_notebook.py : extrait les figures et exporte un notebook en HTML sans code
+outils/         export_notebook.py (figures + HTML sans code), publier_depot.py (publie un dossier sur GitHub avec garde-fous)
 travaux/        (optionnel) notebooks exportés en HTML, hébergés dans ce même dépôt
 site.js, site.css
 robots.txt      Interdit tous les robots
